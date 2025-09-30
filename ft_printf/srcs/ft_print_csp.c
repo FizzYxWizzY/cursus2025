@@ -6,12 +6,11 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 20:19:35 by miflury           #+#    #+#             */
-/*   Updated: 2025/09/30 02:39:15 by miflury          ###   ########.fr       */
+/*   Updated: 2025/09/30 11:03:28 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/ft_printf.h"
-
 
 int	ft_print_c(char c)
 {

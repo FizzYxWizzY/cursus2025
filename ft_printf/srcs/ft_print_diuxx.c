@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 20:41:11 by miflury           #+#    #+#             */
-/*   Updated: 2025/09/30 02:41:16 by miflury          ###   ########.fr       */
+/*   Updated: 2025/09/30 11:03:40 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ int	ft_print_u(unsigned int n)
 		count += ft_nbr(n % 10);
 	}
 	else
-			count += ft_print_c(n + 48);
+		count += ft_print_c(n + 48);
 	return (count);
 }
 
