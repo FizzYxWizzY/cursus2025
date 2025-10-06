@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/01 13:31:57 by miflury           #+#    #+#             */
-/*   Updated: 2025/08/13 01:11:54 by miflury          ###   ########.fr       */
+/*   Updated: 2025/10/04 13:00:34 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,7 @@
 # define LIBFT_H
 
 # include <unistd.h>
-# include <stdio.h>
 # include <stdlib.h>
-# include <string.h>
 # include <limits.h>
 
 int		ft_atoi(const char *str);
