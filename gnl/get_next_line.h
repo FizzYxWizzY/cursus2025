@@ -6,20 +6,26 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/01 12:53:17 by miflury           #+#    #+#             */
-/*   Updated: 2025/10/06 18:55:05 by miflury          ###   ########.fr       */
+/*   Updated: 2025/10/07 00:46:08 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef GET_NEXT_LINE_H
 # define GET_NEXT_LINE_H
 
-# include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
 # include <fcntl.h>
 
-# define BUFFER_SIZE 4
+# ifndef BUFFER_SIZE
+#  define BUFFER_SIZE 4
+# endif
 
+# if BUFFER_SIZE > 10000000
+#  warning "BUFFER_SIZE too large. Capping to 10mb."
+#  undef BUFFER_SIZE
+#  define BUFFER_SIZE 10000000
+# endif
 typedef struct s_file
 {
 	int		fd;
@@ -28,8 +34,9 @@ typedef struct s_file
 	char	buffer[BUFFER_SIZE];
 }			t_file;
 
-char	*get_next_line(int fd);
-
+char		*get_next_line(int fd);
+char		*ft_strjoinc(char *s, char c);
+int			ft_strlen(char *s);
 
 
 

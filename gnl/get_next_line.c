@@ -6,48 +6,20 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/30 16:59:10 by miflury           #+#    #+#             */
-/*   Updated: 2025/10/06 18:56:32 by miflury          ###   ########.fr       */
+/*   Updated: 2025/10/07 00:17:50 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-int	ft_strlen(char *s)
+static void	init_fd(t_file *file, int fd)
 {
-	int	i;
-
-	i = 0;
-	while (s[i])
-		++i;
-	return (i);
-}
-
-char	*ft_strjoinc(char *s, char c)
-{
-	int		i;
-	char	*res;
-
-	i = 0;
-	if (s)
-		res = malloc(sizeof(char) * (ft_strlen(s) + 2));
-	else
-		res = malloc(sizeof(char) * 2);
-	while (s && s[i])
+	if (file->fd != fd)
 	{
-		res[i] = s[i];
-		++i;
+		file->fd = fd;
+		file->pos = 0;
 	}
-	res[i++] = c;
-	res[i] = '\0';
-	if (s)
-		free(s);
-	return (res);
 }
-
-// void	init_fd(t_list)
-// {
-
-// }
 
 char	*get_next_line(int fd)
 {
@@ -55,11 +27,7 @@ char	*get_next_line(int fd)
 	char			*line;
 
 	line = NULL;
-	if (file.fd != fd)
-	{
-		file.fd = fd;
-		file.pos = 0;
-	}
+	init_fd(&file, fd);
 	if (!file.pos)
 		file.read_size = read(file.fd, file.buffer, BUFFER_SIZE);
 	if (file.pos == file.read_size)
@@ -77,12 +45,11 @@ char	*get_next_line(int fd)
 		}
 	}
 	if (file.buffer[file.pos] == '\n')
-		{
 			line = ft_strjoinc(line, file.buffer[file.pos++]);
-			return (line);
-		}
 	return (line);
 }
+
+#include <stdio.h>
 
 int	main(int argc, char **argv)
 {
