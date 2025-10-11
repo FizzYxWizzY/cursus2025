@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/01 12:53:17 by miflury           #+#    #+#             */
-/*   Updated: 2025/10/07 00:46:08 by miflury          ###   ########.fr       */
+/*   Updated: 2025/10/08 00:33:43 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,7 @@
 #  undef BUFFER_SIZE
 #  define BUFFER_SIZE 10000000
 # endif
+
 typedef struct s_file
 {
 	int		fd;
