@@ -1,0 +1,63 @@
+# **************************************************************************** #
+#                                                                              #
+#                                                         :::      ::::::::    #
+#    Makefile                                           :+:      :+:    :+:    #
+#                                                     +:+ +:+         +:+      #
+#    By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+         #
+#                                                 +#+#+#+#+#+   +#+            #
+#    Created: 2025/10/13 22:56:05 by miflury           #+#    #+#              #
+#    Updated: 2025/10/13 23:20:58 by miflury          ###   ########.fr        #
+#                                                                              #
+# **************************************************************************** #
+
+
+NAME	=	so_long
+
+OBJS	=	$(SRCS:%.c=%.o)
+
+CC		=	gcc
+
+RM      =	rm -f
+
+CFLAGS	=	-Wall -Wextra -Werror -g
+
+UNAME_S := $(shell uname -s)
+ifeq ($(UNAME_S),Linux)
+	LIBS	=	-Llibft -lft -Lgnl -l:get_next_line.a -L./minilibx/linux -lmlx -lXext -lX11 -lm -lbsd
+	MLX_DIR = minilibx/linux
+else
+	LIBS = -Llibft -lft -Lgnl -l:get_next_line.a -L./minilibx/macOS -lmlx -framework OpenGL -framework AppKit
+	MLX_DIR = minilibx/macOS
+endif
+
+SRCS	=	srcs/main.c \
+			
+
+all: $(NAME)
+
+%.o:%.c
+			@echo Creating objets files $<
+			${CC} ${CFLAGS} -Ilibft -Ignl -I${MLX_DIR} -c $? -o $@
+
+${NAME}:	${OBJS}
+			@make -C libft
+			@make -C gnl
+			@make -C ${MLX_DIR}
+			${CC} ${CFLAGS} $^ ${LIBS} -o ${NAME}
+
+clean:
+			@echo Deleting objets files
+			${RM} $(OBJS)
+			@make -C libft clean
+			@make -C gnl clean
+			@make -C ${MLX_DIR} clean
+
+fclean:		clean
+			@echo Deleting others files
+			${RM} $(NAME)
+			@make -C libft fclean
+			@make -C gnl fclean
+
+re:	fclean all
+
+.PHONY:	all clean fclean re
