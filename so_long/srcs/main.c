@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 23:06:18 by miflury           #+#    #+#             */
-/*   Updated: 2025/10/14 23:34:20 by miflury          ###   ########.fr       */
+/*   Updated: 2025/10/16 17:10:26 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,13 +20,21 @@ void	init_mlx(t_mlx *mlx)
 	mlx->mlx_win = mlx_new_window(mlx->mlx, SCREENWIDTH, SCREENHEIGHT, "So_Long");
 }
 
+int get_pixel_color(t_img *img, int x, int y)
+{
+    char	*pixel;
+
+	pixel = img->pixels + (y * img->line_length + x * (img->bits_per_pixel / 8));
+    return (*(int *)pixel);
+}
+
 t_img	get_frame(void *mlx, t_img *sheet, int fwidth, int fheight, int findex)
 {
 	int		x;
 	int		y;
 	int		src_x;
-	int	src_pixel;
-	int	dst_pixel;
+	int		src_pixel;
+	int		dst_pixel;
 	t_img	frame;
 
 	y = 0;
@@ -147,6 +155,74 @@ void	load_background(t_mlx *mlx, t_img *background)
 		&background->line_length, &background->endian);
 }
 
+t_img	make_frame(t_mlx *mlx, t_img *perso, int px, int py, t_img *bg)
+{
+	int		x;
+	int		y;
+	(void)perso, (void)px, (void)py;
+	int		src_pixel;
+	int		dst_pixel;
+	t_img	frame;
+	// copy bg to frame
+	y = 0;
+	frame.image = mlx_new_image(mlx, SCREENWIDTH, SCREENHEIGHT);
+	frame.pixels = mlx_get_data_addr(frame.image,
+		&frame.bits_per_pixel, &frame.line_length, &frame.endian);
+	while (y < SCREENHEIGHT)
+	{
+		x = 0;
+		while (x < SCREENWIDTH)
+		{
+			src_pixel = (y * bg->line_length) +  (x * (bg->bits_per_pixel / 8));
+			dst_pixel = (y * frame.line_length) + (x * (frame.bits_per_pixel / 8));
+			*(int *)(frame.pixels + dst_pixel) = *(int *)(bg->pixels + src_pixel);
+			++x;
+		}
+		++y;
+	}
+	// copy perso
+	// y = 0;
+	// while (y < 64)
+	// {
+	// 	x = 0;
+	// 	while (x < 64)
+	// 	{
+	// 		src_pixel = (y * perso->line_length) + x * (perso->bits_per_pixel / 8);
+	// 		dst_pixel = ((y + py) * frame.line_length) + (x + px) * (frame.bits_per_pixel / 8);
+	// 		*(int *)(frame.pixels + dst_pixel) = *(int *)(perso->pixels + src_pixel);
+	// 		++x;
+	// 	}
+	// 	++y;
+	// }
+	return (frame);
+}
+
+void	test_animation2(t_mlx *mlx, t_img *idle, t_img *revidle, t_img *run, t_img *revrun, t_img *background)
+{
+	// int		i;
+	int		y;
+	t_img	screen;
+
+	// i = 0;
+	y = 0;
+	(void)revidle;
+	(void)run;
+	(void)revrun;
+	// instead of test_animation,
+	// trying to animate via copying everything in 1 image
+	// instead of puting everything to sceen with differants images
+	while (1)
+	{
+		screen = make_frame(mlx, &idle[y], 300, 300, background);
+		mlx_clear_window(mlx->mlx, mlx->mlx_win);
+		mlx_put_image_to_window(mlx->mlx, mlx->mlx_win, screen.image, 0, 0);
+		// i = (i + 1) % 6;
+		y = (y + 1) % 9;
+		usleep(250000);
+		mlx_destroy_image(mlx->mlx, screen.image);
+	}
+}
+
 int	main()
 {
 	t_mlx	mlx;
@@ -175,7 +251,8 @@ int	main()
 	// }
 	
 	// run anime loop
-	test_animation(&mlx, idleframes, revidleframes, runframes, revrunframes, &background);
+	// test_animation(&mlx, idleframes, revidleframes, runframes, revrunframes, &background);
+	test_animation2(&mlx, idleframes, revidleframes, runframes, revrunframes, &background);
 	// i = 0;
 	// while (1)
 	// {
