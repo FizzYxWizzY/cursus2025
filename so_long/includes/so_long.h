@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 23:07:15 by miflury           #+#    #+#             */
-/*   Updated: 2025/10/14 23:07:05 by miflury          ###   ########.fr       */
+/*   Updated: 2025/10/20 13:40:48 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,7 @@
 # include <errno.h>
 # include <limits.h>
 # include <math.h>
+# include <stdbool.h>
 # include "../libft/libft.h"
 # include "../gnl/get_next_line.h"
 
@@ -107,11 +108,12 @@ typedef struct s_img
 
 typedef struct s_move
 {
-	int			up;
-	int			down;
-	int			left;
-	int			right;
-
+	bool		is_moving;
+	bool		rev;
+	bool		up;
+	bool		down;
+	bool		left;
+	bool		right;
 }				t_move;
 
 
