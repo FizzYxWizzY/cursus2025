@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 23:06:18 by miflury           #+#    #+#             */
-/*   Updated: 2025/10/20 14:23:14 by miflury          ###   ########.fr       */
+/*   Updated: 2025/10/23 15:08:58 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -201,59 +201,32 @@ t_img	make_frame(t_mlx *mlx, t_img *perso, int px, int py, t_img *bg)
 	return (frame);
 }
 
-void	test_animation2(t_mlx *mlx, t_img *idle, t_img *revidle, t_img *run, t_img *revrun, t_img *background)
+int	key_down(int keycode, t_move *player)
 {
-	// int		i;
-	int		y;
-	t_img	screen;
-
-	// i = 0;
-	y = 0;
-	(void)revidle;
-	(void)run;
-	(void)revrun;
-	// instead of test_animation,
-	// trying to animate via copying everything in 1 image
-	// instead of puting everything to sceen with differants images
-	while (1)
-	{
-		screen = make_frame(mlx, &idle[y], 300, 300, background);
-		mlx_clear_window(mlx->mlx, mlx->mlx_win);
-		mlx_put_image_to_window(mlx->mlx, mlx->mlx_win, screen.image, 0, 0);
-		// i = (i + 1) % 6;
-		y = (y + 1) % 9;
-		// mlx_hook(mlx->mlx_win, ON_KEYDOWN, 0, keeb_listener, &mlx);
-		usleep(250000);
-		mlx_destroy_image(mlx->mlx, screen.image);
-	}
-}
-
-int	keeb_listener(int keycode, t_move *player)
-{
-	if (keycode == 53)
+	if (keycode == KEY_ESC)
 	{
 		exit (0);
 	}
-	else if (keycode == 13 || keycode == 126)
+	else if (keycode == KEY_UP || keycode == KEY_W)
 	{
 		// move_up
 		player->down = 0;
 		player->up = 1;
 	}
-	else if (keycode == 0 || keycode == 123)
+	else if (keycode == KEY_LEFT || keycode == KEY_A)
 	{
 		// move_left
 		player->right = 0;
 		player->left = 1;
 		player->rev = 1;
 	}
-	else if (keycode == 1 || keycode == 125)
+	else if (keycode == KEY_DOWN || keycode == KEY_S)
 	{
 		// move_down
 		player->up = 0;
 		player->down = 1;
 	}
-	else if (keycode == 2 || keycode == 124)
+	else if (keycode == KEY_RIGHT || keycode == KEY_D)
 	{
 		// move_right
 		player->left = 0;
@@ -261,33 +234,195 @@ int	keeb_listener(int keycode, t_move *player)
 		player->rev = 0;
 	}
 	else
-		printf("\nimagine being too dumb to use wasd...\n");
+		printf("Keyboard: unknown key pressed (%d).\n", keycode);
 	return (0);
 }
 
-int	main()
+int	key_up(int keycode, t_move *player)
 {
-	t_mlx	mlx;
-	t_img	idleframes[9];
-	t_img	revidleframes[9];
-	t_img	runframes[6];
-	t_img	revrunframes[6];
-	t_img	background;
-	t_move	player;
+	if (keycode == KEY_UP || keycode == KEY_W)
+	{
+		// move_up
+		player->up = 0;
+	}
+	else if (keycode == KEY_LEFT || keycode == KEY_A)
+	{
+		// move_left
+		player->left = 0;
+	}
+	else if (keycode == KEY_DOWN || keycode == KEY_S)
+	{
+		// move_down
+		player->down = 0;
+	}
+	else if (keycode == KEY_RIGHT || keycode == KEY_D)
+	{
+		// move_right
+		player->right = 0;
+	}
+	else
+		printf("Keyboard: unknown key released (%d).\n", keycode);
+	return (0);
+}
 
-	(void) player;
-	init_mlx(&mlx);
+void	test_animation2(t_mlx *mlx, t_img *animation, t_img *background, t_move *player)
+{
+	// int		i;
+	int		y;
+	t_img	screen;
+
+	// i = 0;
+	y = 0;
+	// instead of test_animation,
+	// trying to animate via copying everything in 1 image
+	// instead of puting everything to sceen with differants images
+	while (1)
+	{
+		screen = make_frame(mlx, &animation[y], 300 + (100 * player->left) - (100 * player->right), 300, background);
+		mlx_clear_window(mlx->mlx, mlx->mlx_win);
+		mlx_put_image_to_window(mlx->mlx, mlx->mlx_win, screen.image, 0, 0);
+		// i = (i + 1) % 6;
+		y = (y + 1) % 9;
+		mlx_hook(mlx->mlx_win, ON_KEYDOWN, 1L << 0, key_down, player);
+		mlx_hook(mlx->mlx_win, ON_KEYDOWN, 1L << 1, key_up, player);
+		mlx_loop(mlx->mlx);
+		usleep(250000);
+		mlx_destroy_image(mlx->mlx, screen.image);
+	}
+}
+
+// int	render_loop(t_mlx *mlx)
+// {
+// 	static int frame = 0;
+// 	t_img screen;
+// 	t_img *animation = mlx->current_anim;
+// 	t_move *player = mlx->player;
+
+// 	screen = make_frame(mlx, &animation[frame],
+// 		300 + (100 * player->left) - (100 * player->right),
+// 		300, &mlx->background);
+
+// 	mlx_clear_window(mlx->mlx, mlx->mlx_win);
+// 	mlx_put_image_to_window(mlx->mlx, mlx->mlx_win, screen.image, 0, 0);
+// 	frame = (frame + 1) % 9;
+
+// 	usleep(250000);
+// 	mlx_destroy_image(mlx->mlx, screen.image);
+// 	return (0);
+// }
+
+void	init_player(t_move  *player)
+{
+	player->up = 0;
+	player->down = 0;
+	player->left = 0;
+	player->right = 0;
+	player->rev = 0;
+	player->is_moving = 0;
+}
+
+bool	is_valid_chars(char **map)
+{
+	int	i;
+	int	j;
+
+	i = 0;
+	while (map[i])
+	{
+		j = 0;
+		while(map[i][j])
+		{
+			if (map[i][j] != '1' && map[i][j] != '0' && map[i][j] != 'C'
+				&& map[i][j] != 'P' && map[i][j] != 'E')
+				return (0);
+			++j;
+		}
+		++i;
+	}
+	return (1);
+}
+
+int	main(int argc, char **argv)
+{
+	// t_mlx	mlx;
+	// t_img	idleframes[9];
+	// t_img	revidleframes[9];
+	// t_img	runframes[6];
+	// t_img	revrunframes[6];
+	// t_img	background;
+	// t_move	player;
+	char	**map;
+	int		pce[3];
+	int		count;
+
+	if (argc != 2)
+		return (1);
+	if (!is_valid_path(argv[1]))
+		return (1);	
+	count = count_lines(argv[1]);
+	if (count < 3)
+		return (1);
+	map = malloc(sizeof(char *) * (count + 1));
+	copy_map(map, argv[1]);
+	if (!is_only_walls(map[0]) || !is_only_walls(map[count - 1]))
+	{
+		printf("first/last line not only walls.\n");
+		free_tab(map);
+		return (1);
+	}
+	if (!is_same_lenght(map))
+	{
+		printf("not all lines len are the same.\n");
+		free_tab(map);
+		return (1);
+	}
+	if (!is_only_walls_but_vertical(map))
+	{
+		printf("not all lines start/finish with walls.\n");
+		free_tab(map);
+		return (1);
+	}
+	if (!is_valid_chars(map))
+	{
+		printf("invalid char in map.\n");
+		free_tab(map);
+		return (1);
+	}
+	count_pce(map, (int *)pce);
+	if (!is_valid_pce((int *)pce))
+	{
+		printf("invalid amount of P,C,E.\n");
+		free_tab(map);
+		return (1);
+	}
+
+
+	// show map 
+	count = 0;
+	while (map[count])
+	{
+		printf("map: \'%s\'\n",  map[count]);
+		++count;
+	}
+
 	
-	load_animations(&mlx, idleframes, revidleframes, runframes, revrunframes);
-	load_background(&mlx, &background);
+	// init_player(&player);
+	// init_mlx(&mlx);
+	// load_animations(&mlx, idleframes, revidleframes, runframes, revrunframes);
+	// load_background(&mlx, &background);
 	
-	// run anime loop
-	// test_animation(&mlx, idleframes, revidleframes, runframes, revrunframes, &background);
-	test_animation2(&mlx, idleframes, revidleframes, runframes, revrunframes, &background);
+	// // anime loop
 	
-	(void) idleframes;
-	(void) runframes;
-	(void) revidleframes;
-	(void) revrunframes;
+	// test_animation2(&mlx, idleframes, &background, &player);
+	// mlx_hook(mlx.mlx_win, ON_KEYDOWN, 1L << 0, key_down, &player);
+	// mlx_loop_hook(mlx.mlx, render_loop, &player);
+	free_tab(map);
+	// (void) idleframes;
+	// (void) runframes;
+	// (void) revidleframes;
+	// (void) revrunframes;
+	// (void) background;
+	// (void) player;
+	// (void) mlx;
 	return (0);
 }

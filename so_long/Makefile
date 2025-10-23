@@ -6,7 +6,7 @@
 #    By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/10/13 22:56:05 by miflury           #+#    #+#              #
-#    Updated: 2025/10/13 23:20:58 by miflury          ###   ########.fr        #
+#    Updated: 2025/10/23 14:50:24 by miflury          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -31,6 +31,10 @@ else
 endif
 
 SRCS	=	srcs/main.c \
+			srcs/parsing/parsing_utils1.c \
+# 			srcs/parsing/parsing.c \
+# 			srcs/parsing/parsing_utils2.c \
+
 			
 
 all: $(NAME)
