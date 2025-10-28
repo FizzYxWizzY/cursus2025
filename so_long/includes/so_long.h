@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 23:07:15 by miflury           #+#    #+#             */
-/*   Updated: 2025/10/23 14:25:13 by miflury          ###   ########.fr       */
+/*   Updated: 2025/10/24 01:54:37 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -121,7 +121,6 @@ typedef struct s_move
 char	**parsing(char *path);
 bool	is_valid_path(char *path);
 int		count_lines(char *path);
-// int		count_lines(int fd);
 void	copy_map(char **map, char *path);
 void	free_tab(char **tab);
 bool	is_valid_chars(char **map);

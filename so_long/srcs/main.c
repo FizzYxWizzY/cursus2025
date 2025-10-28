@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 23:06:18 by miflury           #+#    #+#             */
-/*   Updated: 2025/10/23 15:08:58 by miflury          ###   ########.fr       */
+/*   Updated: 2025/10/24 03:13:49 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -321,26 +321,7 @@ void	init_player(t_move  *player)
 	player->is_moving = 0;
 }
 
-bool	is_valid_chars(char **map)
-{
-	int	i;
-	int	j;
 
-	i = 0;
-	while (map[i])
-	{
-		j = 0;
-		while(map[i][j])
-		{
-			if (map[i][j] != '1' && map[i][j] != '0' && map[i][j] != 'C'
-				&& map[i][j] != 'P' && map[i][j] != 'E')
-				return (0);
-			++j;
-		}
-		++i;
-	}
-	return (1);
-}
 
 int	main(int argc, char **argv)
 {
@@ -352,57 +333,27 @@ int	main(int argc, char **argv)
 	// t_img	background;
 	// t_move	player;
 	char	**map;
-	int		pce[3];
-	int		count;
-
+	// char	**map_copy;
+	int		i;
+	// int		start_xy[2];
 	if (argc != 2)
 		return (1);
-	if (!is_valid_path(argv[1]))
-		return (1);	
-	count = count_lines(argv[1]);
-	if (count < 3)
+
+	map = parsing(argv[1]);
+	if (map == NULL)
 		return (1);
-	map = malloc(sizeof(char *) * (count + 1));
-	copy_map(map, argv[1]);
-	if (!is_only_walls(map[0]) || !is_only_walls(map[count - 1]))
-	{
-		printf("first/last line not only walls.\n");
-		free_tab(map);
-		return (1);
-	}
-	if (!is_same_lenght(map))
-	{
-		printf("not all lines len are the same.\n");
-		free_tab(map);
-		return (1);
-	}
-	if (!is_only_walls_but_vertical(map))
-	{
-		printf("not all lines start/finish with walls.\n");
-		free_tab(map);
-		return (1);
-	}
-	if (!is_valid_chars(map))
-	{
-		printf("invalid char in map.\n");
-		free_tab(map);
-		return (1);
-	}
-	count_pce(map, (int *)pce);
-	if (!is_valid_pce((int *)pce))
-	{
-		printf("invalid amount of P,C,E.\n");
-		free_tab(map);
-		return (1);
-	}
+	// copy_map(map_copy, argv[1]);
+	// find_start(map_copy, (int *)start_xy);
+	// floodfill(map_copy, start_xy[0], start_xy[1], (int *)pce);
 
 
+	// free_tab(map_copy);
 	// show map 
-	count = 0;
-	while (map[count])
+	i = 0;
+	while (map[i])
 	{
-		printf("map: \'%s\'\n",  map[count]);
-		++count;
+		printf("map: \'%s\'\n",  map[i]);
+		++i;
 	}
 
 	
@@ -417,6 +368,7 @@ int	main(int argc, char **argv)
 	// mlx_hook(mlx.mlx_win, ON_KEYDOWN, 1L << 0, key_down, &player);
 	// mlx_loop_hook(mlx.mlx, render_loop, &player);
 	free_tab(map);
+	
 	// (void) idleframes;
 	// (void) runframes;
 	// (void) revidleframes;
