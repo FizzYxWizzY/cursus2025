@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 23:07:15 by miflury           #+#    #+#             */
-/*   Updated: 2025/10/24 01:54:37 by miflury          ###   ########.fr       */
+/*   Updated: 2025/10/28 15:50:12 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -116,22 +116,28 @@ typedef struct s_move
 	bool		right;
 }				t_move;
 
+// utils
+
+void	free_tab(char **tab);
 // parsing
 
 char	**parsing(char *path);
-bool	is_valid_path(char *path);
 int		count_lines(char *path);
 void	copy_map(char **map, char *path);
-void	free_tab(char **tab);
-bool	is_valid_chars(char **map);
-int		is_only_walls(char *line);
-int		is_only_walls_but_vertical(char **map);
 void	count_pce(char **map, int *pce);
-bool	is_valid_pce(int *pce);
+void	find_start(char **map, int *xy);
+void	floodfill(char **map, int x, int y, int *pce);
+bool	is_only_walls(char *line);
+bool	is_only_walls_but_vertical(char **map);
 bool	is_same_lenght(char **map);
+bool	is_valid_pce(int *pce);
+bool	is_valid_path(char *path);
+bool	is_valid_chars(char **map);
 
 // render
 
+
+void	rendering(void);
 
 
 #endif

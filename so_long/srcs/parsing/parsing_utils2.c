@@ -6,13 +6,13 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/23 03:34:35 by miflury           #+#    #+#             */
-/*   Updated: 2025/10/24 02:17:08 by miflury          ###   ########.fr       */
+/*   Updated: 2025/10/28 15:40:30 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/so_long.h"
 
-int	is_only_walls(char *line)
+bool	is_only_walls(char *line)
 {
 	int	i;
 
@@ -40,7 +40,7 @@ bool	is_same_lenght(char **map)
 	return (1);
 }
 
-int is_only_walls_but_vertical(char **map)
+bool is_only_walls_but_vertical(char **map)
 {
 	int	i;
 	int	left;
