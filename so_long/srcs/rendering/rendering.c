@@ -6,13 +6,11 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/28 15:23:51 by miflury           #+#    #+#             */
-/*   Updated: 2025/10/28 15:55:02 by miflury          ###   ########.fr       */
+/*   Updated: 2025/10/29 12:42:39 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/so_long.h"
-
-#include "../includes/so_long.h"
 
 // img finn: 32x32 (x28frames) 896x32 idle: 0-8, run: 9-14
 // update : Upscaled to 64x64.
@@ -162,7 +160,6 @@ t_img	make_frame(t_mlx *mlx, t_img *perso, int px, int py, t_img *bg)
 {
 	int		x;
 	int		y;
-	(void)perso, (void)px, (void)py;
 	int		src_pixel;
 	int		dst_pixel;
 	t_img	frame;
@@ -190,11 +187,14 @@ t_img	make_frame(t_mlx *mlx, t_img *perso, int px, int py, t_img *bg)
 		x = 0;
 		while (x < 64)
 		{
-			src_pixel = (y * perso->line_length) + x * (perso->bits_per_pixel / 8);
 			if (get_pixel_color(perso, x, y) != 0xFF00FF)
 			{
-				dst_pixel = ((y + py) * frame.line_length) + (x + px) * (frame.bits_per_pixel / 8);
-				*(int *)(frame.pixels + dst_pixel) = *(int *)(perso->pixels + src_pixel);
+				src_pixel = (y * perso->line_length)
+					+ x * (perso->bits_per_pixel / 8);
+				dst_pixel = ((y + py) * frame.line_length)
+					+ (x + px) * (frame.bits_per_pixel / 8);
+				*(int *)(frame.pixels + dst_pixel)
+					= *(int *)(perso->pixels + src_pixel);
 			}
 			++x;
 		}
@@ -270,26 +270,45 @@ int	key_up(int keycode, t_move *player)
 void	test_animation2(t_mlx *mlx, t_img *animation, t_img *background, t_move *player)
 {
 	// int		i;
-	int		y;
-	t_img	screen;
-
+	int				y;
+	t_img			screen;
+	struct timeval	t;
+	struct timeval	ta;
+	long int		ms;
+	long int		ams;
+	
+	screen.image = NULL;
 	// i = 0;
 	y = 0;
 	// instead of test_animation,
 	// trying to animate via copying everything in 1 image
 	// instead of puting everything to sceen with differants images
+	gettimeofday(&t, NULL);
+	gettimeofday(&ta, NULL);
+	ms = ((t.tv_sec * 1000) + (t.tv_usec / 1000));
+	ams = ms;
 	while (1)
 	{
-		screen = make_frame(mlx, &animation[y], 300 + (100 * player->left) - (100 * player->right), 300, background);
-		mlx_clear_window(mlx->mlx, mlx->mlx_win);
-		mlx_put_image_to_window(mlx->mlx, mlx->mlx_win, screen.image, 0, 0);
-		// i = (i + 1) % 6;
-		y = (y + 1) % 9;
-		// mlx_hook(mlx->mlx_win, ON_KEYDOWN, 1L << 0, key_down, player);
-		// mlx_hook(mlx->mlx_win, ON_KEYDOWN, 1L << 1, key_up, player);
-		// mlx_loop(mlx->mlx);
-		usleep(250000);
-		mlx_destroy_image(mlx->mlx, screen.image);
+		gettimeofday(&t, NULL);
+		if ((t.tv_sec * 1000) + (t.tv_usec / 1000) - ms >= 33)
+		{
+			if (screen.image)
+				mlx_destroy_image(mlx->mlx, screen.image);
+			screen = make_frame(mlx, &animation[y],
+				300 + (100 * player->right) - (100 * player->left),
+				300 + (100 * player->down) - (100 * player->up), background);
+			mlx_clear_window(mlx->mlx, mlx->mlx_win);
+			mlx_put_image_to_window(mlx->mlx, mlx->mlx_win, screen.image, 0, 0);
+			// i = (i + 1) % 6;
+			
+			ms = ((t.tv_sec * 1000) + (t.tv_usec / 1000));
+			gettimeofday(&ta, NULL);
+			if ((ta.tv_sec * 1000) + (ta.tv_usec / 1000) - ams >= 250)
+			{
+				ams = ((ta.tv_sec * 1000) + (ta.tv_usec / 1000));
+				y = (y + 1) % 9;
+			}
+		}
 	}
 }
 
@@ -325,21 +344,15 @@ void	init_player(t_move  *player)
 
 void	rendering()
 {
-	t_mlx	mlx;
-	t_img	idleframes[9];
-	t_img	revidleframes[9];
-	t_img	runframes[6];
-	t_img	revrunframes[6];
-	t_img	background;
-	t_move	player;
-	init_player(&player);
-	init_mlx(&mlx);
-	load_animations(&mlx, idleframes, revidleframes, runframes, revrunframes);
-	load_background(&mlx, &background);
+	t_game	game;
+
+	init_player(&game.player);
+	init_mlx(&game.mlx);
+	load_animations(&game.mlx, game.idle, game.revidle, game.run, game.revrun);
+	load_background(&game.mlx, &game.background);
+
+	test_animation2(&game.mlx, game.idle, &game.background, &game.player);
 	
-
-
-	// test_animation2(&mlx, idleframes, &background, &player);
 	// mlx_hook(mlx.mlx_win, ON_KEYDOWN, 1L << 0, key_down, &player);
 	// mlx_loop_hook(mlx.mlx, rendering, &player);
 

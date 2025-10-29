@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 23:07:15 by miflury           #+#    #+#             */
-/*   Updated: 2025/10/28 15:50:12 by miflury          ###   ########.fr       */
+/*   Updated: 2025/10/29 11:48:21 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,8 @@
 # define SO_LONG_H
 
 # ifdef __APPLE__
-
 #  include "../minilibx/macOS/mlx.h"
 # else
-
 #  include "../minilibx/linux/mlx.h"
 # endif
 
@@ -29,6 +27,7 @@
 # include <limits.h>
 # include <math.h>
 # include <stdbool.h>
+# include <sys/time.h>
 # include "../libft/libft.h"
 # include "../gnl/get_next_line.h"
 
@@ -108,6 +107,8 @@ typedef struct s_img
 
 typedef struct s_move
 {
+	int			pos_x;
+	int			pos_y;
 	bool		is_moving;
 	bool		rev;
 	bool		up;
@@ -116,9 +117,22 @@ typedef struct s_move
 	bool		right;
 }				t_move;
 
+typedef struct s_game
+{
+    t_mlx	mlx;
+    t_img	idle[9];
+    t_img	revidle[9];
+    t_img	run[6];
+    t_img	revrun[6];
+    t_img	background;
+    t_move	player;
+    int		frame;
+}			t_game;
+
 // utils
 
 void	free_tab(char **tab);
+
 // parsing
 
 char	**parsing(char *path);
@@ -134,10 +148,12 @@ bool	is_valid_pce(int *pce);
 bool	is_valid_path(char *path);
 bool	is_valid_chars(char **map);
 
-// render
-
+// rendering
 
 void	rendering(void);
+
+
+
 
 
 #endif
