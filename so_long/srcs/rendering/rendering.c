@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/28 15:23:51 by miflury           #+#    #+#             */
-/*   Updated: 2025/10/29 12:42:39 by miflury          ###   ########.fr       */
+/*   Updated: 2025/10/29 15:32:29 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,10 +15,17 @@
 // img finn: 32x32 (x28frames) 896x32 idle: 0-8, run: 9-14
 // update : Upscaled to 64x64.
 
-void	init_mlx(t_mlx *mlx)
+void	init_mlx(t_mlx *mlx, char **map)
 {
+	int	x;
+	int	y;
+
+	x = ft_strlen(map[0]);
+	y = 0;
+	while (map[y])
+		++y;
 	mlx->mlx = mlx_init();
-	mlx->mlx_win = mlx_new_window(mlx->mlx, SCREENWIDTH, SCREENHEIGHT, "So_Long");
+	mlx->mlx_win = mlx_new_window(mlx->mlx, x * 64, y * 64, "So_Long");
 }
 
 int get_pixel_color(t_img *img, int x, int y)
@@ -114,33 +121,7 @@ void	load_animations(t_mlx *mlx, t_img *idle, t_img *revidle, t_img *run, t_img 
 		revrun[i - 9] = get_revframe(mlx->mlx, &sprite, 64, 64, i);
 		++i;
 	}
-}
-
-void	test_animation(t_mlx *mlx, t_img *idle, t_img *revidle, t_img *run, t_img *revrun, t_img *background)
-{
-	int	i;
-	int	y;
-
-	i = 0;
-	y = 0;
-	while (1)
-	{
-		mlx_clear_window(mlx->mlx, mlx->mlx_win);
-		
-		mlx_put_image_to_window(mlx->mlx, mlx->mlx_win, background->image, 0, 0);
-
-		mlx_put_image_to_window(mlx->mlx, mlx->mlx_win, revidle[y].image,
-			((SCREENWIDTH - 128) / 2), ((SCREENHEIGHT - 64) / 2));
-		mlx_put_image_to_window(mlx->mlx, mlx->mlx_win, idle[y].image,
-			((SCREENWIDTH + 32) / 2), ((SCREENHEIGHT - 64) / 2));
-		mlx_put_image_to_window(mlx->mlx, mlx->mlx_win, revrun[i].image,
-			((SCREENWIDTH - 256) / 2), ((SCREENHEIGHT - 64) / 2));
-		mlx_put_image_to_window(mlx->mlx, mlx->mlx_win, run[i].image,
-			((SCREENWIDTH + 160) / 2), ((SCREENHEIGHT - 64) / 2));
-		i = (i + 1) % 6;
-		y = (y + 1) % 9;
-		usleep(250000);
-	}
+	mlx_destroy_image(mlx->mlx, sprite.image);
 }
 
 void	load_background(t_mlx *mlx, t_img *background)
@@ -165,13 +146,13 @@ t_img	make_frame(t_mlx *mlx, t_img *perso, int px, int py, t_img *bg)
 	t_img	frame;
 	// copy bg to frame
 	y = 0;
-	frame.image = mlx_new_image(mlx->mlx, SCREENWIDTH, SCREENHEIGHT);
+	frame.image = mlx_new_image(mlx->mlx, bg->img_width, bg->img_height);
 	frame.pixels = mlx_get_data_addr(frame.image,
 		&frame.bits_per_pixel, &frame.line_length, &frame.endian);
-	while (y < SCREENHEIGHT)
+	while (y < bg->img_height)
 	{
 		x = 0;
-		while (x < SCREENWIDTH)
+		while (x < bg->img_width)
 		{
 			src_pixel = (y * bg->line_length) +  (x * (bg->bits_per_pixel / 8));
 			dst_pixel = (y * frame.line_length) + (x * (frame.bits_per_pixel / 8));
@@ -180,6 +161,7 @@ t_img	make_frame(t_mlx *mlx, t_img *perso, int px, int py, t_img *bg)
 		}
 		++y;
 	}
+	(void)perso, (void)px,(void)py;
 	// copy perso
 	y = 0;
 	while (y < 64)
@@ -269,7 +251,6 @@ int	key_up(int keycode, t_move *player)
 
 void	test_animation2(t_mlx *mlx, t_img *animation, t_img *background, t_move *player)
 {
-	// int		i;
 	int				y;
 	t_img			screen;
 	struct timeval	t;
@@ -295,8 +276,8 @@ void	test_animation2(t_mlx *mlx, t_img *animation, t_img *background, t_move *pl
 			if (screen.image)
 				mlx_destroy_image(mlx->mlx, screen.image);
 			screen = make_frame(mlx, &animation[y],
-				300 + (100 * player->right) - (100 * player->left),
-				300 + (100 * player->down) - (100 * player->up), background);
+				128 + (100 * player->right) - (100 * player->left),
+				64 + (100 * player->down) - (100 * player->up), background);
 			mlx_clear_window(mlx->mlx, mlx->mlx_win);
 			mlx_put_image_to_window(mlx->mlx, mlx->mlx_win, screen.image, 0, 0);
 			// i = (i + 1) % 6;
@@ -311,6 +292,117 @@ void	test_animation2(t_mlx *mlx, t_img *animation, t_img *background, t_move *pl
 		}
 	}
 }
+
+
+void	init_player(t_move  *player)
+{
+	player->up = 0;
+	player->down = 0;
+	player->left = 0;
+	player->right = 0;
+	player->rev = 0;
+	player->is_moving = 0;
+}
+
+
+void	build_stage(t_game *game)
+{
+	int		x;
+	int		y;
+	int		src_pixel;
+	int		dst_pixel;
+	t_img	ground;
+	t_img	wall;
+
+	ground.image = mlx_xpm_file_to_image(game->mlx.mlx, "./img/Wooden_Floor_64x64.xpm",
+		&ground.img_width, &ground.img_height);
+	if (!ground.image)
+	{
+		write(2, "Error: failed to load XPM\n", 26);
+    	return ;
+	}
+	ground.pixels = mlx_get_data_addr(ground.image, &ground.bits_per_pixel, &ground.line_length, &ground.endian);
+
+	wall.image = mlx_xpm_file_to_image(game->mlx.mlx, "./img/Water_64x64.xpm",
+		&wall.img_width, &wall.img_height);
+	if (!wall.image)
+	{
+		write(2, "Error: failed to load XPM\n", 26);
+    	return ;
+	}
+	wall.pixels = mlx_get_data_addr(wall.image, &wall.bits_per_pixel, &wall.line_length, &wall.endian);
+
+	x = ft_strlen(game->map[0]);
+	y = 0;
+	while (game->map[y])
+		++y;
+	game->background.img_height = y * 64;
+	game->background.img_width = x * 64;
+	game->background.image = mlx_new_image(game->mlx.mlx, x * 64, y * 64);
+	if (!game->background.image)
+	{
+		write(2, "Error: failed to load XPM\n", 26);
+    	return ;
+	}
+	game->background.pixels = mlx_get_data_addr(game->background.image, &game->background.bits_per_pixel,
+		&game->background.line_length, &game->background.endian);
+	y = 0;
+	while (y < game->background.img_height)
+	{
+		x = 0;
+		while (x < game->background.img_width)
+		{
+			if (game->map[y / 64][x / 64] == '0' || game->map[y / 64][x / 64] == 'P' || game->map[y / 64][x / 64] == 'C' || game->map[y / 64][x / 64] == 'E')
+			{
+				src_pixel = ((y % 64) * ground.line_length) +  ((x % 64) * (ground.bits_per_pixel / 8));
+				dst_pixel = (y * game->background.line_length) + (x * (game->background.bits_per_pixel / 8));
+				*(int *)(game->background.pixels + dst_pixel) = *(int *)(ground.pixels + src_pixel);
+			}
+			else if (game->map[y / 64][x / 64] == '1')
+			{
+				src_pixel = ((y % 64) * wall.line_length) +  ((x % 64) * (wall.bits_per_pixel / 8));
+				dst_pixel = (y * game->background.line_length) + (x * (game->background.bits_per_pixel / 8));
+				*(int *)(game->background.pixels + dst_pixel) = *(int *)(wall.pixels + src_pixel);
+			}
+			++x;
+		}
+		++y;
+	}
+
+
+
+
+
+
+	mlx_destroy_image(game->mlx.mlx, ground.image);
+	mlx_destroy_image(game->mlx.mlx, wall.image);
+}
+
+void	rendering(t_game *game)
+{
+
+
+	init_player(&game->player);
+	init_mlx(&game->mlx, game->map);
+	load_animations(&game->mlx, game->idle, game->revidle, game->run, game->revrun);
+	// load_background(&game->mlx, &game->background);
+	// mlx_destroy_image(game->mlx.mlx, game->background.image);
+	build_stage(game);
+
+
+	test_animation2(&game->mlx, game->idle, &game->background, &game->player);
+	
+	// mlx_hook(mlx.mlx_win, ON_KEYDOWN, 1L << 0, key_down, &player);
+	// mlx_loop_hook(mlx.mlx, rendering, &player);
+
+
+	
+}
+
+
+
+
+
 
 // int	render_loop(t_mlx *mlx)
 // {
@@ -332,30 +424,29 @@ void	test_animation2(t_mlx *mlx, t_img *animation, t_img *background, t_move *pl
 // 	return (0);
 // }
 
-void	init_player(t_move  *player)
-{
-	player->up = 0;
-	player->down = 0;
-	player->left = 0;
-	player->right = 0;
-	player->rev = 0;
-	player->is_moving = 0;
-}
+// void	test_animation(t_mlx *mlx, t_img *idle, t_img *revidle, t_img *run, t_img *revrun, t_img *background)
+// {
+// 	int	i;
+// 	int	y;
 
-void	rendering()
-{
-	t_game	game;
+// 	i = 0;
+// 	y = 0;
+// 	while (1)
+// 	{
+// 		mlx_clear_window(mlx->mlx, mlx->mlx_win);
+		
+// 		mlx_put_image_to_window(mlx->mlx, mlx->mlx_win, background->image, 0, 0);
 
-	init_player(&game.player);
-	init_mlx(&game.mlx);
-	load_animations(&game.mlx, game.idle, game.revidle, game.run, game.revrun);
-	load_background(&game.mlx, &game.background);
-
-	test_animation2(&game.mlx, game.idle, &game.background, &game.player);
-	
-	// mlx_hook(mlx.mlx_win, ON_KEYDOWN, 1L << 0, key_down, &player);
-	// mlx_loop_hook(mlx.mlx, rendering, &player);
-
-
-	
-}
+// 		mlx_put_image_to_window(mlx->mlx, mlx->mlx_win, revidle[y].image,
+// 			((SCREENWIDTH - 128) / 2), ((SCREENHEIGHT - 64) / 2));
+// 		mlx_put_image_to_window(mlx->mlx, mlx->mlx_win, idle[y].image,
+// 			((SCREENWIDTH + 32) / 2), ((SCREENHEIGHT - 64) / 2));
+// 		mlx_put_image_to_window(mlx->mlx, mlx->mlx_win, revrun[i].image,
+// 			((SCREENWIDTH - 256) / 2), ((SCREENHEIGHT - 64) / 2));
+// 		mlx_put_image_to_window(mlx->mlx, mlx->mlx_win, run[i].image,
+// 			((SCREENWIDTH + 160) / 2), ((SCREENHEIGHT - 64) / 2));
+// 		i = (i + 1) % 6;
+// 		y = (y + 1) % 9;
+// 		usleep(250000);
+// 	}
+// }

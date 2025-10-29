@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 23:07:15 by miflury           #+#    #+#             */
-/*   Updated: 2025/10/29 11:48:21 by miflury          ###   ########.fr       */
+/*   Updated: 2025/10/29 13:41:05 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -120,6 +120,7 @@ typedef struct s_move
 typedef struct s_game
 {
     t_mlx	mlx;
+	char	**map;
     t_img	idle[9];
     t_img	revidle[9];
     t_img	run[6];
@@ -150,7 +151,7 @@ bool	is_valid_chars(char **map);
 
 // rendering
 
-void	rendering(void);
+void	rendering(t_game *game);
 
 
 
