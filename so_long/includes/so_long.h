@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 23:07:15 by miflury           #+#    #+#             */
-/*   Updated: 2025/10/30 03:59:44 by miflury          ###   ########.fr       */
+/*   Updated: 2025/10/30 11:05:20 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -161,8 +161,6 @@ void	load_animations(t_mlx *mlx, t_img *idle, t_img *revidle, t_img *run, t_img 
 t_img	make_frame(t_mlx *mlx, t_img *perso, int px, int py, t_img *bg);
 void	build_stage(t_game *game);
 int		update_game(t_game *game);
-
-
 
 
 // key handling

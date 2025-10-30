@@ -6,7 +6,7 @@
 #    By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/10/13 22:56:05 by miflury           #+#    #+#              #
-#    Updated: 2025/10/28 15:50:43 by miflury          ###   ########.fr        #
+#    Updated: 2025/10/30 11:05:40 by miflury          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -35,6 +35,9 @@ SRCS	=	srcs/main.c \
 			srcs/parsing/parsing_utils1.c \
 			srcs/parsing/parsing_utils2.c \
 			srcs/rendering/rendering.c \
+			srcs/rendering/rendering_utils1.c \
+			srcs/rendering/rendering_utils2.c \
+			srcs/rendering/rendering_keyboard_handling.c \
 
 			
 

@@ -1,0 +1,194 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   rendering_utils2.c                                 :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/30 10:59:08 by miflury           #+#    #+#             */
+/*   Updated: 2025/10/30 11:01:48 by miflury          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../includes/so_long.h"
+
+t_img	make_frame(t_mlx *mlx, t_img *perso, int px, int py, t_img *bg)
+{
+	int		x;
+	int		y;
+	int		src_pixel;
+	int		dst_pixel;
+	t_img	frame;
+	// copy bg to frame
+	y = 0;
+	frame.image = mlx_new_image(mlx->mlx, bg->img_width, bg->img_height);
+	frame.pixels = mlx_get_data_addr(frame.image,
+		&frame.bits_per_pixel, &frame.line_length, &frame.endian);
+	while (y < bg->img_height)
+	{
+		x = 0;
+		while (x < bg->img_width)
+		{
+			src_pixel = (y * bg->line_length) +  (x * (bg->bits_per_pixel / 8));
+			dst_pixel = (y * frame.line_length) + (x * (frame.bits_per_pixel / 8));
+			*(int *)(frame.pixels + dst_pixel) = *(int *)(bg->pixels + src_pixel);
+			++x;
+		}
+		++y;
+	}
+	// copy perso
+	y = 0;
+	while (y < 64)
+	{
+		x = 0;
+		while (x < 64)
+		{
+			if (get_pixel_color(perso, x, y) != 0xFF00FF)
+			{
+				src_pixel = (y * perso->line_length)
+					+ x * (perso->bits_per_pixel / 8);
+				dst_pixel = ((y + py) * frame.line_length)
+					+ (x + px) * (frame.bits_per_pixel / 8);
+				*(int *)(frame.pixels + dst_pixel)
+					= *(int *)(perso->pixels + src_pixel);
+			}
+			++x;
+		}
+		++y;
+	}
+	return (frame);
+}
+
+void	build_stage(t_game *game)
+{
+	int		x;
+	int		y;
+	int		src_pixel;
+	int		dst_pixel;
+	t_img	ground;
+	t_img	wall;
+
+	ground.image = mlx_xpm_file_to_image(game->mlx.mlx, "./img/Wooden_Floor_64x64.xpm",
+		&ground.img_width, &ground.img_height);
+	if (!ground.image)
+	{
+		write(2, "Error: failed to load XPM\n", 26);
+    	return ;
+	}
+	ground.pixels = mlx_get_data_addr(ground.image, &ground.bits_per_pixel, &ground.line_length, &ground.endian);
+
+	wall.image = mlx_xpm_file_to_image(game->mlx.mlx, "./img/Water_64x64.xpm",
+		&wall.img_width, &wall.img_height);
+	if (!wall.image)
+	{
+		write(2, "Error: failed to load XPM\n", 26);
+    	return ;
+	}
+	wall.pixels = mlx_get_data_addr(wall.image, &wall.bits_per_pixel, &wall.line_length, &wall.endian);
+
+	x = ft_strlen(game->map[0]);
+	y = 0;
+	while (game->map[y])
+		++y;
+	game->background.img_height = y * 64;
+	game->background.img_width = x * 64;
+	game->background.image = mlx_new_image(game->mlx.mlx, x * 64, y * 64);
+	if (!game->background.image)
+	{
+		write(2, "Error: failed to load XPM\n", 26);
+    	return ;
+	}
+	game->background.pixels = mlx_get_data_addr(game->background.image, &game->background.bits_per_pixel,
+		&game->background.line_length, &game->background.endian);
+	y = 0;
+	while (y < game->background.img_height)
+	{
+		x = 0;
+		while (x < game->background.img_width)
+		{
+			if (game->map[y / 64][x / 64] == '0' || game->map[y / 64][x / 64] == 'P' || game->map[y / 64][x / 64] == 'C' || game->map[y / 64][x / 64] == 'E')
+			{
+				src_pixel = ((y % 64) * ground.line_length) +  ((x % 64) * (ground.bits_per_pixel / 8));
+				dst_pixel = (y * game->background.line_length) + (x * (game->background.bits_per_pixel / 8));
+				*(int *)(game->background.pixels + dst_pixel) = *(int *)(ground.pixels + src_pixel);
+			}
+			else if (game->map[y / 64][x / 64] == '1')
+			{
+				src_pixel = ((y % 64) * wall.line_length) +  ((x % 64) * (wall.bits_per_pixel / 8));
+				dst_pixel = (y * game->background.line_length) + (x * (game->background.bits_per_pixel / 8));
+				*(int *)(game->background.pixels + dst_pixel) = *(int *)(wall.pixels + src_pixel);
+			}
+			++x;
+		}
+		++y;
+	}
+	mlx_destroy_image(game->mlx.mlx, ground.image);
+	mlx_destroy_image(game->mlx.mlx, wall.image);
+}
+
+int update_game(t_game *game)
+{
+	static long last_frame = 0;
+	static long last_anim = 0;
+	struct timeval now;
+	long now_ms;
+
+	gettimeofday(&now, NULL);
+	now_ms = (now.tv_sec * 1000) + (now.tv_usec / 1000);
+
+	// env 30fps
+	if (now_ms - last_frame < 33)
+		return (0);
+	last_frame = now_ms;
+
+	// anim change toute les 250 ms
+	if (now_ms - last_anim >= 250)
+	{
+		last_anim = now_ms;
+		game->frame = (game->frame + 1) % 6;
+	}
+
+	// Déplacement du joueur
+	if (game->player.up && game->map[((game->player.pos_y + 16) / 64)][(game->player.pos_x + 32) / 64] != '1')
+		game->player.pos_y -= 5;
+	if (game->player.down && game->map[((game->player.pos_y + 64) / 64)][(game->player.pos_x + 32) / 64] != '1')
+		game->player.pos_y += 5;
+	if (game->player.left && game->map[((game->player.pos_y + 48) / 64)][((game->player.pos_x) / 64)] != '1')
+		game->player.pos_x -= 5;
+	if (game->player.right && game->map[((game->player.pos_y + 48) / 64)][(game->player.pos_x + 64) / 64] != '1')
+		game->player.pos_x += 5;
+
+
+	t_img *anim;
+	if (game->player.is_moving && game->player.rev)
+		anim = &game->revrun[game->frame];
+	else if (game->player.is_moving && !game->player.rev)
+		anim = &game->run[game->frame];
+	else if (!game->player.is_moving && game->player.rev)
+		anim = &game->revidle[game->frame];
+	else if (!game->player.is_moving && !game->player.rev)
+		anim = &game->idle[game->frame];
+
+
+
+	t_img frame = make_frame(&game->mlx, anim, game->player.pos_x, game->player.pos_y, &game->background);
+	mlx_clear_window(game->mlx.mlx, game->mlx.mlx_win);
+	mlx_put_image_to_window(game->mlx.mlx, game->mlx.mlx_win, frame.image, 0, 0);
+	mlx_destroy_image(game->mlx.mlx, frame.image);
+	return (0);
+}
+
+void	init_player(t_move  *player, char **map)
+{
+	int xy[2];
+
+	find_start(map, (int *)xy);
+	player->pos_x = xy[0] * 64;
+	player->pos_y = xy[1] * 64;
+	player->up = 0;
+	player->down = 0;
+	player->left = 0;
+	player->right = 0;
+	player->rev = 0;
+	player->is_moving = 0;
+}
