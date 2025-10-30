@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 23:07:15 by miflury           #+#    #+#             */
-/*   Updated: 2025/10/29 13:41:05 by miflury          ###   ########.fr       */
+/*   Updated: 2025/10/30 03:59:44 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,6 @@
 # define SCREENHEIGHT 600
 
 # ifdef __APPLE__
-
 enum e_keys
 {
 	KEY_ESC = 53,
@@ -60,7 +59,6 @@ enum e_events
 	ON_DESTROY = 0
 };
 # else
-
 enum e_keys
 {
 	KEY_ESC = 65307,
@@ -86,13 +84,11 @@ enum e_events
 };
 # endif
 
-
 typedef struct s_mlx
 {
 	void		*mlx;
 	void		*mlx_win;
 }				t_mlx;
-
 
 typedef struct s_img
 {
@@ -133,6 +129,10 @@ typedef struct s_game
 // utils
 
 void	free_tab(char **tab);
+void	init_player(t_move  *player, char **map);
+int		get_pixel_color(t_img *img, int x, int y);
+
+
 
 // parsing
 
@@ -149,11 +149,26 @@ bool	is_valid_pce(int *pce);
 bool	is_valid_path(char *path);
 bool	is_valid_chars(char **map);
 
+
+
 // rendering
 
 void	rendering(t_game *game);
+void	init_mlx(t_mlx *mlx, char **map);
+t_img	get_frame(void *mlx, t_img *sheet, int fwidth, int fheight, int findex);
+t_img	get_revframe(void *mlx, t_img *sheet, int fwidth, int fheight, int findex);
+void	load_animations(t_mlx *mlx, t_img *idle, t_img *revidle, t_img *run, t_img *revrun);
+t_img	make_frame(t_mlx *mlx, t_img *perso, int px, int py, t_img *bg);
+void	build_stage(t_game *game);
+int		update_game(t_game *game);
 
 
+
+
+// key handling
+
+int		key_down(int keycode, t_move *player);
+int		key_up(int keycode, t_move *player);
 
 
 

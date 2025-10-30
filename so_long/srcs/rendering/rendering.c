@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/28 15:23:51 by miflury           #+#    #+#             */
-/*   Updated: 2025/10/29 15:32:29 by miflury          ###   ########.fr       */
+/*   Updated: 2025/10/30 04:15:17 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,20 +20,20 @@ void	init_mlx(t_mlx *mlx, char **map)
 	int	x;
 	int	y;
 
-	x = ft_strlen(map[0]);
 	y = 0;
+	x = ft_strlen(map[0]);
 	while (map[y])
 		++y;
 	mlx->mlx = mlx_init();
-	mlx->mlx_win = mlx_new_window(mlx->mlx, x * 64, y * 64, "So_Long");
+	mlx->mlx_win = mlx_new_window(mlx->mlx, (x * 64), (y * 64), "So_Long");
 }
 
 int get_pixel_color(t_img *img, int x, int y)
 {
-    char	*pixel;
+    char	*p;
 
-	pixel = img->pixels + (y * img->line_length + x * (img->bits_per_pixel / 8));
-    return (*(int *)pixel);
+	p = img->pixels + (y * img->line_length + x * (img->bits_per_pixel / 8));
+    return (*(int *)p);
 }
 
 t_img	get_frame(void *mlx, t_img *sheet, int fwidth, int fheight, int findex)
@@ -124,19 +124,6 @@ void	load_animations(t_mlx *mlx, t_img *idle, t_img *revidle, t_img *run, t_img 
 	mlx_destroy_image(mlx->mlx, sprite.image);
 }
 
-void	load_background(t_mlx *mlx, t_img *background)
-{
-	background->image = mlx_xpm_file_to_image(mlx->mlx, "./img/grass.xpm",
-		&background->img_width, &background->img_height);
-	if (!background->image)
-	{
-    	write(2, "Error: failed to load XPM\n", 26);
-    	return ;
-	}
-	background->pixels = mlx_get_data_addr(background->image, &background->bits_per_pixel,
-		&background->line_length, &background->endian);
-}
-
 t_img	make_frame(t_mlx *mlx, t_img *perso, int px, int py, t_img *bg)
 {
 	int		x;
@@ -161,7 +148,6 @@ t_img	make_frame(t_mlx *mlx, t_img *perso, int px, int py, t_img *bg)
 		}
 		++y;
 	}
-	(void)perso, (void)px,(void)py;
 	// copy perso
 	y = 0;
 	while (y < 64)
@@ -188,114 +174,56 @@ t_img	make_frame(t_mlx *mlx, t_img *perso, int px, int py, t_img *bg)
 int	key_down(int keycode, t_move *player)
 {
 	if (keycode == KEY_ESC)
-	{
 		exit (0);
-	}
-	else if (keycode == KEY_UP || keycode == KEY_W)
+	if (keycode == KEY_UP || keycode == KEY_W)
 	{
-		// move_up
 		player->down = 0;
 		player->up = 1;
 	}
 	else if (keycode == KEY_LEFT || keycode == KEY_A)
 	{
-		// move_left
 		player->right = 0;
 		player->left = 1;
 		player->rev = 1;
 	}
 	else if (keycode == KEY_DOWN || keycode == KEY_S)
 	{
-		// move_down
 		player->up = 0;
 		player->down = 1;
 	}
 	else if (keycode == KEY_RIGHT || keycode == KEY_D)
 	{
-		// move_right
 		player->left = 0;
 		player->right = 1;
 		player->rev = 0;
 	}
-	else
-		printf("Keyboard: unknown key pressed (%d).\n", keycode);
+	if (player->left || player->right || player->up || player->down)
+		player->is_moving = 1;
 	return (0);
 }
 
 int	key_up(int keycode, t_move *player)
 {
 	if (keycode == KEY_UP || keycode == KEY_W)
-	{
-		// move_up
 		player->up = 0;
-	}
 	else if (keycode == KEY_LEFT || keycode == KEY_A)
-	{
-		// move_left
 		player->left = 0;
-	}
 	else if (keycode == KEY_DOWN || keycode == KEY_S)
-	{
-		// move_down
 		player->down = 0;
-	}
 	else if (keycode == KEY_RIGHT || keycode == KEY_D)
-	{
-		// move_right
 		player->right = 0;
-	}
-	else
-		printf("Keyboard: unknown key released (%d).\n", keycode);
+	if (!player->left && !player->right && !player->up && !player->down)
+		player->is_moving = 0;
 	return (0);
 }
 
-void	test_animation2(t_mlx *mlx, t_img *animation, t_img *background, t_move *player)
+void	init_player(t_move  *player, char **map)
 {
-	int				y;
-	t_img			screen;
-	struct timeval	t;
-	struct timeval	ta;
-	long int		ms;
-	long int		ams;
-	
-	screen.image = NULL;
-	// i = 0;
-	y = 0;
-	// instead of test_animation,
-	// trying to animate via copying everything in 1 image
-	// instead of puting everything to sceen with differants images
-	gettimeofday(&t, NULL);
-	gettimeofday(&ta, NULL);
-	ms = ((t.tv_sec * 1000) + (t.tv_usec / 1000));
-	ams = ms;
-	while (1)
-	{
-		gettimeofday(&t, NULL);
-		if ((t.tv_sec * 1000) + (t.tv_usec / 1000) - ms >= 33)
-		{
-			if (screen.image)
-				mlx_destroy_image(mlx->mlx, screen.image);
-			screen = make_frame(mlx, &animation[y],
-				128 + (100 * player->right) - (100 * player->left),
-				64 + (100 * player->down) - (100 * player->up), background);
-			mlx_clear_window(mlx->mlx, mlx->mlx_win);
-			mlx_put_image_to_window(mlx->mlx, mlx->mlx_win, screen.image, 0, 0);
-			// i = (i + 1) % 6;
-			
-			ms = ((t.tv_sec * 1000) + (t.tv_usec / 1000));
-			gettimeofday(&ta, NULL);
-			if ((ta.tv_sec * 1000) + (ta.tv_usec / 1000) - ams >= 250)
-			{
-				ams = ((ta.tv_sec * 1000) + (ta.tv_usec / 1000));
-				y = (y + 1) % 9;
-			}
-		}
-	}
-}
+	int xy[2];
 
-
-void	init_player(t_move  *player)
-{
+	find_start(map, (int *)xy);
+	player->pos_x = xy[0] * 64;
+	player->pos_y = xy[1] * 64;
 	player->up = 0;
 	player->down = 0;
 	player->left = 0;
@@ -303,7 +231,6 @@ void	init_player(t_move  *player)
 	player->rev = 0;
 	player->is_moving = 0;
 }
-
 
 void	build_stage(t_game *game)
 {
@@ -368,39 +295,76 @@ void	build_stage(t_game *game)
 		}
 		++y;
 	}
-
-
-
-
-
-
 	mlx_destroy_image(game->mlx.mlx, ground.image);
 	mlx_destroy_image(game->mlx.mlx, wall.image);
 }
 
-void	rendering(t_game *game)
+int update_game(t_game *game)
 {
+	static long last_frame = 0;
+	static long last_anim = 0;
+	struct timeval now;
+	long now_ms;
+
+	gettimeofday(&now, NULL);
+	now_ms = (now.tv_sec * 1000) + (now.tv_usec / 1000);
+
+	// env 30fps
+	if (now_ms - last_frame < 33)
+		return (0);
+	last_frame = now_ms;
+
+	// anim change toute les 250 ms
+	if (now_ms - last_anim >= 250)
+	{
+		last_anim = now_ms;
+		game->frame = (game->frame + 1) % 6;
+	}
+
+	// Déplacement du joueur
+	if (game->player.up && game->map[((game->player.pos_y + 16) / 64)][(game->player.pos_x + 32) / 64] != '1')
+		game->player.pos_y -= 5;
+	if (game->player.down && game->map[((game->player.pos_y + 64) / 64)][(game->player.pos_x + 32) / 64] != '1')
+		game->player.pos_y += 5;
+	if (game->player.left && game->map[((game->player.pos_y + 48) / 64)][((game->player.pos_x) / 64)] != '1')
+		game->player.pos_x -= 5;
+	if (game->player.right && game->map[((game->player.pos_y + 48) / 64)][(game->player.pos_x + 64) / 64] != '1')
+		game->player.pos_x += 5;
 
 
-	init_player(&game->player);
-	init_mlx(&game->mlx, game->map);
-	load_animations(&game->mlx, game->idle, game->revidle, game->run, game->revrun);
-	// load_background(&game->mlx, &game->background);
-	// mlx_destroy_image(game->mlx.mlx, game->background.image);
-	build_stage(game);
+	t_img *anim;
+	if (game->player.is_moving && game->player.rev)
+		anim = &game->revrun[game->frame];
+	else if (game->player.is_moving && !game->player.rev)
+		anim = &game->run[game->frame];
+	else if (!game->player.is_moving && game->player.rev)
+		anim = &game->revidle[game->frame];
+	else if (!game->player.is_moving && !game->player.rev)
+		anim = &game->idle[game->frame];
 
 
-	test_animation2(&game->mlx, game->idle, &game->background, &game->player);
-	
-	// mlx_hook(mlx.mlx_win, ON_KEYDOWN, 1L << 0, key_down, &player);
-	// mlx_loop_hook(mlx.mlx, rendering, &player);
 
-
-	
+	t_img frame = make_frame(&game->mlx, anim, game->player.pos_x, game->player.pos_y, &game->background);
+	mlx_clear_window(game->mlx.mlx, game->mlx.mlx_win);
+	mlx_put_image_to_window(game->mlx.mlx, game->mlx.mlx_win, frame.image, 0, 0);
+	mlx_destroy_image(game->mlx.mlx, frame.image);
+	return (0);
 }
 
-
-
+// please dont break fdp d render, si tu clignote noir j te crame T_T
+void	rendering(t_game *game)
+{
+	init_player(&game->player, game->map);
+	init_mlx(&game->mlx, game->map);
+	load_animations(&game->mlx, game->idle, game->revidle, game->run, game->revrun);
+	build_stage(game);
+	game->frame = 0;
+	// game loop a ~30fps (a retest en 60fps en cluster)
+	mlx_hook(game->mlx.mlx_win, 2, 1L << 0, key_down, &game->player);
+	mlx_hook(game->mlx.mlx_win, 3, 1L << 1, key_up, &game->player);
+	mlx_loop_hook(game->mlx.mlx, update_game, game);
+	mlx_loop(game->mlx.mlx);
+}
 
 
 
@@ -449,4 +413,89 @@ void	rendering(t_game *game)
 // 		y = (y + 1) % 9;
 // 		usleep(250000);
 // 	}
+// }
+
+/*
+void	rendering(t_game *game)
+{
+	int xy[2];
+
+	init_player(&game->player, game->map);
+	find_start(game->map, (int *)xy);
+	game->player.pos_x = xy[0] * 64;
+	game->player.pos_y = xy[1] * 64;
+	init_mlx(&game->mlx, game->map);
+	load_animations(&game->mlx, game->idle, game->revidle, game->run, game->revrun);
+	// load_background(&game->mlx, &game->background);
+	// mlx_destroy_image(game->mlx.mlx, game->background.image);
+	build_stage(game);
+
+
+	test_animation2(&game->mlx, game->run, &game->background, &game->player);
+	
+	// mlx_hook(mlx.mlx_win, ON_KEYDOWN, 1L << 0, key_down, &player);
+	// mlx_loop_hook(mlx.mlx, rendering, &player);
+
+
+	
+}
+*/
+
+// void	test_animation2(t_mlx *mlx, t_img *animation, t_img *background, t_move *player)
+// {
+// 	int				y;
+// 	t_img			screen;
+// 	struct timeval	t;
+// 	struct timeval	ta;
+// 	long int		ms;
+// 	long int		ams;
+	
+// 	screen.image = NULL;
+// 	// i = 0;
+// 	y = 0;
+// 	// instead of test_animation,
+// 	// trying to animate via copying everything in 1 image
+// 	// instead of puting everything to sceen with differants images
+// 	gettimeofday(&t, NULL);
+// 	gettimeofday(&ta, NULL);
+// 	ms = ((t.tv_sec * 1000) + (t.tv_usec / 1000));
+// 	ams = ms;
+// 	while (1)
+// 	{
+// 		gettimeofday(&t, NULL);
+// 		if ((t.tv_sec * 1000) + (t.tv_usec / 1000) - ms >= 33)
+// 		{
+// 			if (screen.image)
+// 				mlx_destroy_image(mlx->mlx, screen.image);
+// 			screen = make_frame(mlx, &animation[y],
+// 				player->pos_x, player->pos_y, background);
+			
+// 			mlx_clear_window(mlx->mlx, mlx->mlx_win);
+// 			mlx_put_image_to_window(mlx->mlx, mlx->mlx_win, screen.image, 0, 0);
+// 			// i = (i + 1) % 6;
+			
+// 			ms = ((t.tv_sec * 1000) + (t.tv_usec / 1000));
+// 			gettimeofday(&ta, NULL);
+// 			if ((ta.tv_sec * 1000) + (ta.tv_usec / 1000) - ams >= 250)
+// 			{
+// 				ams = ((ta.tv_sec * 1000) + (ta.tv_usec / 1000));
+// 				y = (y + 1) % 6;
+// 			}
+// 			// player->pos_x += 5;
+// 			// player->pos_y += 3;
+// 		}
+// 	}
+// }
+
+// void	load_background(t_mlx *mlx, t_img *background)
+// {
+// 	background->image = mlx_xpm_file_to_image(mlx->mlx, "./img/grass.xpm",
+// 		&background->img_width, &background->img_height);
+// 	if (!background->image)
+// 	{
+//     	write(2, "Error: failed to load XPM\n", 26);
+//     	return ;
+// 	}
+// 	background->pixels = mlx_get_data_addr(background->image, &background->bits_per_pixel,
+// 		&background->line_length, &background->endian);
 // }

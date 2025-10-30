@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/23 03:33:04 by miflury           #+#    #+#             */
-/*   Updated: 2025/10/28 15:35:28 by miflury          ###   ########.fr       */
+/*   Updated: 2025/10/30 00:56:35 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ bool	is_valid_path(char *path)
 	ext = ft_strrchr(path, '.');
 	if (ext == NULL)
 		return (0);
-	if (ft_strncmp(ext, ".ber", 42) != 0)
+	if (ft_strncmp(ext, ".ber", 69) != 0)
 		return (0);
 	fd = open(path, O_RDONLY);
 	if (fd == -1)
