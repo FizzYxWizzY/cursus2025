@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/28 15:23:51 by miflury           #+#    #+#             */
-/*   Updated: 2025/10/30 11:24:03 by miflury          ###   ########.fr       */
+/*   Updated: 2025/10/30 13:09:09 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,12 +20,13 @@ void	rendering(t_game *game)
 {
 	init_player(&game->player, game->map);
 	init_mlx(&game->mlx, game->map);
-	load_animations(&game->mlx, game->idle, game->revidle, game->run, game->revrun);
+	load_animations(&game->mlx, game->idle,
+		game->revidle, game->run, game->revrun);
 	build_stage(game);
 	game->frame = 0;
 	// game loop a ~30fps (a retest en 60fps en cluster)
-	mlx_hook(game->mlx.mlx_win, 2, 1L << 0, key_down, &game->player);
-	mlx_hook(game->mlx.mlx_win, 3, 1L << 1, key_up, &game->player);
+	mlx_hook(game->mlx.mlx_win, ON_KEYDOWN, 1L << 0, key_down, game);
+	mlx_hook(game->mlx.mlx_win, ON_KEYUP, 1L << 1, key_up, &game->player);
 	mlx_loop_hook(game->mlx.mlx, update_game, game);
 	mlx_loop(game->mlx.mlx);
 }

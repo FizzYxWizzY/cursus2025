@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 23:07:15 by miflury           #+#    #+#             */
-/*   Updated: 2025/10/30 11:05:20 by miflury          ###   ########.fr       */
+/*   Updated: 2025/10/30 14:45:11 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,32 +86,33 @@ enum e_events
 
 typedef struct s_mlx
 {
-	void		*mlx;
-	void		*mlx_win;
-}				t_mlx;
+	void	*mlx;
+	void	*mlx_win;
+}			t_mlx;
 
 typedef struct s_img
 {
-	void		*image;
-	char		*pixels;
-	int			bits_per_pixel;
-	int			line_length;
-	int			endian;
-	int			img_width;
-	int			img_height;
-}				t_img;
+	void	*image;
+	char	*pixels;
+	int		bits_per_pixel;
+	int		line_length;
+	int		endian;
+	int		img_width;
+	int		img_height;
+}			t_img;
 
 typedef struct s_move
 {
-	int			pos_x;
-	int			pos_y;
-	bool		is_moving;
-	bool		rev;
-	bool		up;
-	bool		down;
-	bool		left;
-	bool		right;
-}				t_move;
+	int		steps;
+	int		pos_x;
+	int		pos_y;
+	bool	is_moving;
+	bool	rev;
+	bool	up;
+	bool	down;
+	bool	left;
+	bool	right;
+}			t_move;
 
 typedef struct s_game
 {
@@ -165,7 +166,7 @@ int		update_game(t_game *game);
 
 // key handling
 
-int		key_down(int keycode, t_move *player);
+int		key_down(int keycode, t_game *game);
 int		key_up(int keycode, t_move *player);
 
 

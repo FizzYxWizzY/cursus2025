@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/30 10:59:08 by miflury           #+#    #+#             */
-/*   Updated: 2025/10/30 11:01:48 by miflury          ###   ########.fr       */
+/*   Updated: 2025/10/30 21:03:43 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -145,10 +145,12 @@ int update_game(t_game *game)
 	if (now_ms - last_anim >= 250)
 	{
 		last_anim = now_ms;
-		game->frame = (game->frame + 1) % 6;
+		game->frame = (game->frame + 1) % 9;
+		if (game->player.is_moving)
+			printf("steps: %d.\n", ++game->player.steps);
 	}
 
-	// Déplacement du joueur
+	// player move
 	if (game->player.up && game->map[((game->player.pos_y + 16) / 64)][(game->player.pos_x + 32) / 64] != '1')
 		game->player.pos_y -= 5;
 	if (game->player.down && game->map[((game->player.pos_y + 64) / 64)][(game->player.pos_x + 32) / 64] != '1')
@@ -161,15 +163,19 @@ int update_game(t_game *game)
 
 	t_img *anim;
 	if (game->player.is_moving && game->player.rev)
+	{
+		game->frame = game->frame % 6;
 		anim = &game->revrun[game->frame];
+	}
 	else if (game->player.is_moving && !game->player.rev)
+	{
+		game->frame = game->frame % 6;
 		anim = &game->run[game->frame];
+	}
 	else if (!game->player.is_moving && game->player.rev)
 		anim = &game->revidle[game->frame];
 	else if (!game->player.is_moving && !game->player.rev)
 		anim = &game->idle[game->frame];
-
-
 
 	t_img frame = make_frame(&game->mlx, anim, game->player.pos_x, game->player.pos_y, &game->background);
 	mlx_clear_window(game->mlx.mlx, game->mlx.mlx_win);
@@ -191,4 +197,5 @@ void	init_player(t_move  *player, char **map)
 	player->right = 0;
 	player->rev = 0;
 	player->is_moving = 0;
+	player->steps = 0;
 }
