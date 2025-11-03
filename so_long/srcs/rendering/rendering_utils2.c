@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/30 10:59:08 by miflury           #+#    #+#             */
-/*   Updated: 2025/11/03 23:44:22 by miflury          ###   ########.fr       */
+/*   Updated: 2025/11/04 00:09:33 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -159,10 +159,10 @@ int update_game(t_game *game)
 		game->player.pos_x -= 5;
 	if (game->player.right && game->map[((game->player.pos_y + 48) / 64)][(game->player.pos_x + 64) / 64] != '1')
 		game->player.pos_x += 5;
-
+	
+		// cam move
 	game->cam.offset_x = game->player.pos_x + 32 - game->cam.width / 2;
 	game->cam.offset_y = game->player.pos_y + 32 - game->cam.height / 2;
-
 	if (game->cam.offset_x < 0)
 		game->cam.offset_x = 0;
 	if (game->cam.offset_y < 0)

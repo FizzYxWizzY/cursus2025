@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/30 10:56:25 by miflury           #+#    #+#             */
-/*   Updated: 2025/11/03 23:39:58 by miflury          ###   ########.fr       */
+/*   Updated: 2025/11/04 00:13:00 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,9 +23,9 @@ void	init_mlx(t_mlx *mlx, char **map, t_camera *cam)
 		++y;
 	
 	mlx->mlx = mlx_init();
-	if (x * 64 > 640)
+	if (x > 10)
 		x = 10;
-	if (y * 64 > 640)
+	if (y > 10)
 		y = 10;
 	cam->height = y * 64;
 	cam->width = x * 64;
