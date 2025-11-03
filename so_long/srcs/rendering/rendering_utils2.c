@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/30 10:59:08 by miflury           #+#    #+#             */
-/*   Updated: 2025/10/30 21:03:43 by miflury          ###   ########.fr       */
+/*   Updated: 2025/11/03 23:44:22 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -160,6 +160,17 @@ int update_game(t_game *game)
 	if (game->player.right && game->map[((game->player.pos_y + 48) / 64)][(game->player.pos_x + 64) / 64] != '1')
 		game->player.pos_x += 5;
 
+	game->cam.offset_x = game->player.pos_x + 32 - game->cam.width / 2;
+	game->cam.offset_y = game->player.pos_y + 32 - game->cam.height / 2;
+
+	if (game->cam.offset_x < 0)
+		game->cam.offset_x = 0;
+	if (game->cam.offset_y < 0)
+		game->cam.offset_y = 0;
+	if (game->cam.offset_x > game->background.img_width - game->cam.width)
+		game->cam.offset_x = game->background.img_width - game->cam.width;
+	if (game->cam.offset_y > game->background.img_height - game->cam.height)
+		game->cam.offset_y = game->background.img_height - game->cam.height;
 
 	t_img *anim;
 	if (game->player.is_moving && game->player.rev)
@@ -179,7 +190,10 @@ int update_game(t_game *game)
 
 	t_img frame = make_frame(&game->mlx, anim, game->player.pos_x, game->player.pos_y, &game->background);
 	mlx_clear_window(game->mlx.mlx, game->mlx.mlx_win);
-	mlx_put_image_to_window(game->mlx.mlx, game->mlx.mlx_win, frame.image, 0, 0);
+	// mlx_put_image_to_window(game->mlx.mlx, game->mlx.mlx_win, frame.image, 0, 0);
+	mlx_put_image_to_window(game->mlx.mlx, game->mlx.mlx_win,
+	frame.image, -game->cam.offset_x, -game->cam.offset_y);
+
 	mlx_destroy_image(game->mlx.mlx, frame.image);
 	return (0);
 }

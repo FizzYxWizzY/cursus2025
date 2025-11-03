@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 23:07:15 by miflury           #+#    #+#             */
-/*   Updated: 2025/10/30 14:45:11 by miflury          ###   ########.fr       */
+/*   Updated: 2025/11/03 23:45:49 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -114,17 +114,29 @@ typedef struct s_move
 	bool	right;
 }			t_move;
 
+typedef struct s_camera
+{
+	int	width;
+	int	height;
+	int	offset_x;
+	int	offset_y;
+	int	middle_x;
+	int	middle_y;
+
+}			t_camera;
+
 typedef struct s_game
 {
-    t_mlx	mlx;
-	char	**map;
-    t_img	idle[9];
-    t_img	revidle[9];
-    t_img	run[6];
-    t_img	revrun[6];
-    t_img	background;
-    t_move	player;
-    int		frame;
+    t_mlx		mlx;
+	char		**map;
+    t_img		idle[9];
+    t_img		revidle[9];
+    t_img		run[6];
+    t_img		revrun[6];
+    t_img		background;
+    t_move		player;
+	t_camera	cam;
+    int			frame;
 }			t_game;
 
 // utils
@@ -132,8 +144,6 @@ typedef struct s_game
 void	free_tab(char **tab);
 void	init_player(t_move  *player, char **map);
 int		get_pixel_color(t_img *img, int x, int y);
-
-
 
 // parsing
 
@@ -150,12 +160,10 @@ bool	is_valid_pce(int *pce);
 bool	is_valid_path(char *path);
 bool	is_valid_chars(char **map);
 
-
-
 // rendering
 
 void	rendering(t_game *game);
-void	init_mlx(t_mlx *mlx, char **map);
+void	init_mlx(t_mlx *mlx, char **map, t_camera *cam);
 t_img	get_frame(void *mlx, t_img *sheet, int fwidth, int fheight, int findex);
 t_img	get_revframe(void *mlx, t_img *sheet, int fwidth, int fheight, int findex);
 void	load_animations(t_mlx *mlx, t_img *idle, t_img *revidle, t_img *run, t_img *revrun);
@@ -168,7 +176,5 @@ int		update_game(t_game *game);
 
 int		key_down(int keycode, t_game *game);
 int		key_up(int keycode, t_move *player);
-
-
 
 #endif
