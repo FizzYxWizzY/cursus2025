@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/30 10:56:25 by miflury           #+#    #+#             */
-/*   Updated: 2025/11/04 00:13:00 by miflury          ###   ########.fr       */
+/*   Updated: 2025/11/04 00:38:12 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,8 +29,6 @@ void	init_mlx(t_mlx *mlx, char **map, t_camera *cam)
 		y = 10;
 	cam->height = y * 64;
 	cam->width = x * 64;
-	cam->middle_x = cam->width / 2;
-	cam->middle_y = cam->height / 2;
 	cam->offset_x = 0;
 	cam->offset_y = 0;
 	mlx->mlx_win = mlx_new_window(mlx->mlx, (x * 64), (y * 64), "So_Long");

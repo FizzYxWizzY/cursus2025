@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 23:07:15 by miflury           #+#    #+#             */
-/*   Updated: 2025/11/03 23:45:49 by miflury          ###   ########.fr       */
+/*   Updated: 2025/11/04 00:37:58 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -120,8 +120,6 @@ typedef struct s_camera
 	int	height;
 	int	offset_x;
 	int	offset_y;
-	int	middle_x;
-	int	middle_y;
 
 }			t_camera;
 

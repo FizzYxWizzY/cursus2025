@@ -6,11 +6,14 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/30 10:59:08 by miflury           #+#    #+#             */
-/*   Updated: 2025/11/04 00:09:33 by miflury          ###   ########.fr       */
+/*   Updated: 2025/11/04 00:32:29 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/so_long.h"
+
+// TODO: make_frame: change frame to screen size instead of map size.
+// less to draw -> quicker frame build
 
 t_img	make_frame(t_mlx *mlx, t_img *perso, int px, int py, t_img *bg)
 {
