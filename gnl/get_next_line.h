@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/01 12:53:17 by miflury           #+#    #+#             */
-/*   Updated: 2025/10/08 00:33:43 by miflury          ###   ########.fr       */
+/*   Updated: 2025/11/09 16:36:18 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,6 @@
 # endif
 
 # if BUFFER_SIZE > 10000000
-#  warning "BUFFER_SIZE too large. Capping to 10mb."
 #  undef BUFFER_SIZE
 #  define BUFFER_SIZE 10000000
 # endif
@@ -35,10 +34,8 @@ typedef struct s_file
 	char	buffer[BUFFER_SIZE];
 }			t_file;
 
-char		*get_next_line(int fd);
-char		*ft_strjoinc(char *s, char c);
-int			ft_strlen(char *s);
-
-
+char	*ft_strjoinc(char *s, char c);
+int		ft_strlen(char *s);
+char	*get_next_line(int fd);
 
 #endif

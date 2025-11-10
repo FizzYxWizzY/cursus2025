@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/06 23:58:33 by miflury           #+#    #+#             */
-/*   Updated: 2025/10/07 00:35:21 by miflury          ###   ########.fr       */
+/*   Updated: 2025/11/09 16:36:36 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ char	*ft_strjoinc(char *s, char c)
 	else
 		res = malloc(sizeof(char) * 2);
 	if (!res)
-		return NULL;
+		return (NULL);
 	while (s && s[i])
 	{
 		res[i] = s[i];

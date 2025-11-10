@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 19:49:07 by miflury           #+#    #+#             */
-/*   Updated: 2025/09/30 02:42:52 by miflury          ###   ########.fr       */
+/*   Updated: 2025/11/09 13:51:04 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ int	ft_printf(const char *str, ...)
 		if (str[i] == '%')
 		{
 			strlen += ft_format(args, str[i + 1]);
-			++i;
+			i += 2;
 		}
 		else
 		{

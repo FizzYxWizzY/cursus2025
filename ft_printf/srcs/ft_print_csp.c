@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 20:19:35 by miflury           #+#    #+#             */
-/*   Updated: 2025/09/30 11:03:28 by miflury          ###   ########.fr       */
+/*   Updated: 2025/11/09 13:56:10 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,6 +56,11 @@ int	ft_print_p(uintptr_t addr)
 {
 	int	count;
 
+	if (!addr)
+	{
+		count = ft_print_s("(nil)");
+		return (count);
+	}
 	count = 0;
 	count += ft_print_s("0x");
 	count += ft_ptr(addr);
