@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 23:07:15 by miflury           #+#    #+#             */
-/*   Updated: 2025/11/04 00:37:58 by miflury          ###   ########.fr       */
+/*   Updated: 2025/11/13 11:42:20 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -165,7 +165,7 @@ void	init_mlx(t_mlx *mlx, char **map, t_camera *cam);
 t_img	get_frame(void *mlx, t_img *sheet, int fwidth, int fheight, int findex);
 t_img	get_revframe(void *mlx, t_img *sheet, int fwidth, int fheight, int findex);
 void	load_animations(t_mlx *mlx, t_img *idle, t_img *revidle, t_img *run, t_img *revrun);
-t_img	make_frame(t_mlx *mlx, t_img *perso, int px, int py, t_img *bg);
+t_img	make_frame(t_game *game, t_img *perso);
 void	build_stage(t_game *game);
 int		update_game(t_game *game);
 

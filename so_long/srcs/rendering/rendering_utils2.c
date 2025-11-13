@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/30 10:59:08 by miflury           #+#    #+#             */
-/*   Updated: 2025/11/04 09:54:00 by miflury          ###   ########.fr       */
+/*   Updated: 2025/11/13 13:59:49 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 // TODO: make_frame: change frame to screen size instead of map size.
 // less to draw -> quicker frame build
 
-t_img	make_frame(t_mlx *mlx, t_img *perso, int px, int py, t_img *bg)
+t_img	make_frame(t_game *game,t_img *perso)
 {
 	int		x;
 	int		y;
@@ -24,17 +24,17 @@ t_img	make_frame(t_mlx *mlx, t_img *perso, int px, int py, t_img *bg)
 	t_img	frame;
 	// copy bg to frame
 	y = 0;
-	frame.image = mlx_new_image(mlx->mlx, bg->img_width, bg->img_height);
+	frame.image = mlx_new_image(game->mlx.mlx, game->cam.width, game->cam.height);
 	frame.pixels = mlx_get_data_addr(frame.image,
 		&frame.bits_per_pixel, &frame.line_length, &frame.endian);
-	while (y < bg->img_height)
+	while (y < game->cam.height)
 	{
 		x = 0;
-		while (x < bg->img_width)
+		while (x < game->cam.width)
 		{
-			src_pixel = (y * bg->line_length) +  (x * (bg->bits_per_pixel / 8));
+			src_pixel = ((y + game->cam.offset_y) * game->background.line_length) +  ((x + game->cam.offset_x) * (game->background.bits_per_pixel / 8));
 			dst_pixel = (y * frame.line_length) + (x * (frame.bits_per_pixel / 8));
-			*(int *)(frame.pixels + dst_pixel) = *(int *)(bg->pixels + src_pixel);
+			*(int *)(frame.pixels + dst_pixel) = *(int *)(game->background.pixels + src_pixel);
 			++x;
 		}
 		++y;
@@ -50,8 +50,8 @@ t_img	make_frame(t_mlx *mlx, t_img *perso, int px, int py, t_img *bg)
 			{
 				src_pixel = (y * perso->line_length)
 					+ x * (perso->bits_per_pixel / 8);
-				dst_pixel = ((y + py) * frame.line_length)
-					+ (x + px) * (frame.bits_per_pixel / 8);
+				dst_pixel = ((y + game->player.pos_y - game->cam.offset_y) * frame.line_length)
+					+ (x + game->player.pos_x - game->cam.offset_x) * (frame.bits_per_pixel / 8);
 				*(int *)(frame.pixels + dst_pixel)
 					= *(int *)(perso->pixels + src_pixel);
 			}
@@ -59,6 +59,8 @@ t_img	make_frame(t_mlx *mlx, t_img *perso, int px, int py, t_img *bg)
 		}
 		++y;
 	}
+
+	
 	return (frame);
 }
 
@@ -191,11 +193,11 @@ int update_game(t_game *game)
 	else if (!game->player.is_moving && !game->player.rev)
 		anim = &game->idle[game->frame];
 
-	t_img frame = make_frame(&game->mlx, anim, game->player.pos_x, game->player.pos_y, &game->background);
-	mlx_clear_window(game->mlx.mlx, game->mlx.mlx_win);
+	t_img frame = make_frame(game, anim);
+	// mlx_clear_window(game->mlx.mlx, game->mlx.mlx_win);
 	// mlx_put_image_to_window(game->mlx.mlx, game->mlx.mlx_win, frame.image, 0, 0);
 	mlx_put_image_to_window(game->mlx.mlx, game->mlx.mlx_win,
-	frame.image, -game->cam.offset_x, -game->cam.offset_y);
+	frame.image, 0, 0);
 
 	mlx_destroy_image(game->mlx.mlx, frame.image);
 	return (0);
