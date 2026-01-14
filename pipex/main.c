@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/08 23:01:01 by miflury           #+#    #+#             */
-/*   Updated: 2025/10/11 13:57:41 by miflury          ###   ########.fr       */
+/*   Updated: 2026/01/14 13:52:21 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,7 +85,7 @@ void	last_process(char *filename, char **cmd, int fd[2], char **envp)
 		free_tab(cmd);
 	if (pid == 0)
 	{
-		outfile = open(filename, O_WRONLY | O_CREAT | O_TRUNC, 0777);
+		outfile = open(filename, O_WRONLY | O_CREAT | O_TRUNC, 0644);
 		if (outfile == -1)
 		{
 			free_tab(cmd);
@@ -121,10 +121,7 @@ char	**parse_env_path(char **envp)
 		error("Error: no env path found.\n");
 	path = ft_strtrim(*envp, "PATH=");
 	if (!path)
-	{
-		free(path);
-		error("Error: no path found.\n");
-	}
+		error("Error: ft_strtrim failed.\n");
 	pathlist = ft_split(path, ':');
 	free(path);
 	return (pathlist);
@@ -149,10 +146,7 @@ char	**find_valid_path(char **paths, char *argv)
 		error("Error: empty argument(s).\n");
 	cmd = ft_split(argv, ' ');
 	if (!cmd)
-	{
-		free_tab(cmd);
 		error("Error: ft_split failed.\n");
-	}
 	while(paths[i])
 	{
 		tmp = ft_strjoin(paths[i++], "/");
@@ -163,13 +157,11 @@ char	**find_valid_path(char **paths, char *argv)
 			free(cmd[0]);
 			cmd[0] = ft_strdup(line);
 			free(line);
-			printf("working path: %s\n", cmd[0]);
 			return (cmd);
 		}
 		else
 			free(line);
 	}
-	printf("%s: freed.\n", cmd[0]);
 	free_tab(cmd);
 	return (NULL);
 }
@@ -178,8 +170,7 @@ int	isonly_dot_slash_space(char *argv)
 	int	i;
 
 	i = 0;
-	while (argv[i] == '.' || argv[i] == '/'
-		|| argv[i] == ' ' || argv[i] == ',')
+	while (argv[i] == '.' || argv[i] == '/' || argv[i] == ' ')
 		i++;
 	if (argv[i])
 		return(0);
@@ -198,8 +189,7 @@ int	main(int argc, char **argv, char **envp)
 	if (ft_strlen(argv[1]) < 1 || ft_strlen(argv[2]) < 1
 		|| ft_strlen(argv[3]) < 1 || ft_strlen(argv[4]) < 1)
 		error("Error: empty argument(s).\n");
-	if (isonly_dot_slash_space(argv[1]) || isonly_dot_slash_space(argv[2])
-		|| isonly_dot_slash_space(argv[3]) || isonly_dot_slash_space(argv[4]))
+	if (isonly_dot_slash_space(argv[2]) || isonly_dot_slash_space(argv[3]))
 		error("Error: invalid command(s).\n");
 	paths = parse_env_path(envp);
 	if (!paths)

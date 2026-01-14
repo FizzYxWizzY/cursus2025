@@ -18,7 +18,6 @@
 # include <stdlib.h>
 # include <fcntl.h>
 # include <sys/wait.h>
-# include <errno.h>
 
 
 void	first_process(char *filename, char **cmd, int fd[2], char **envp);
