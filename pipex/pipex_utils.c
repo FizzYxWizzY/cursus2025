@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/17 14:07:40 by miflury           #+#    #+#             */
-/*   Updated: 2026/03/20 12:31:41 by miflury          ###   ########.fr       */
+/*   Updated: 2026/03/20 14:24:16 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,8 @@ char	*free_tab(char **tab)
 	int	i;
 
 	i = 0;
+	if (!tab)
+		return NULL;
 	while (tab[i])
 		free(tab[i++]);
 	free(tab);

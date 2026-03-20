@@ -6,82 +6,11 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/08 23:01:01 by miflury           #+#    #+#             */
-/*   Updated: 2026/03/20 12:28:27 by miflury          ###   ########.fr       */
+/*   Updated: 2026/03/20 14:22:01 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "pipex.h"
-
-// void	error(char *msg)
-// {
-// 	write(2, msg, ft_strlen(msg));
-// 	exit(1);
-// }
-
-// char	*free_tab(char **tab)
-// {
-// 	int	i;
-
-// 	i = 0;
-// 	while (tab[i])
-// 		free(tab[i++]);
-// 	free(tab);
-// 	return (NULL);
-// }
-
-// void	first_process(char *filename, char **cmd, int fd[2], char **envp)
-// {
-// 	int	infile;
-// 	int	pid;
-
-// 	pid = fork();
-// 	if (pid == -1)
-// 		return (free_tab(cmd), error("Error: fork() failed.\n"));
-// 	if (pid > 0)
-// 		free_tab(cmd);
-// 	if (pid == 0)
-// 	{
-// 		infile = open(filename, O_RDONLY);
-// 		if (infile == -1)
-// 			return (free_tab(cmd), close(fd[0]), close(fd[1]),
-// 				error("Error: cant open() infile.\n"));
-// 		if (dup2(infile, 0) == -1 || dup2(fd[1], 1) == -1)
-// 			return (free_tab(cmd), close(fd[0]), close(fd[1]), close(infile),
-// 				error("Error: dup2() failed.\n"));
-// 		close(fd[0]);
-// 		close(fd[1]);
-// 		execve(cmd[0], cmd, envp);
-// 		return (free_tab(cmd), close(infile),
-// 			error("Error: execve() failed.\n"));
-// 	}
-// }
-
-// void	last_process(char *filename, char **cmd, int fd[2], char **envp)
-// {
-// 	int	outfile;
-// 	int	pid;
-
-// 	pid = fork();
-// 	if (pid == -1)
-// 		return (free_tab(cmd), error("Error: fork() failed.\n"));
-// 	if (pid > 0)
-// 		free_tab(cmd);
-// 	if (pid == 0)
-// 	{
-// 		outfile = open(filename, O_WRONLY | O_CREAT | O_TRUNC, 0644);
-// 		if (outfile == -1)
-// 			return (free_tab(cmd), close(fd[0]), close(fd[1]),
-// 				error("Error: cant open() outfile.\n"));
-// 		if (dup2(fd[0], 0) == -1 || dup2(outfile, 1) == -1)
-// 			return (free_tab(cmd), close(fd[0]), close(fd[1]), close(outfile),
-// 				error("Error: dup2() failed.\n"));
-// 		close(fd[0]);
-// 		close(fd[1]);
-// 		execve(cmd[0], cmd, envp);
-// 		return (free_tab(cmd), close(outfile),
-// 			error("Error: execve() failed.\n"));
-// 	}
-// }
 
 char	**parse_env_path(char **envp)
 {
@@ -99,13 +28,6 @@ char	**parse_env_path(char **envp)
 	free(path);
 	return (pathlist);
 }
-
-// int	isempty(char *arg)
-// {
-// 	if (arg[0])
-// 		return (0);
-// 	return (1);
-// }
 
 char	**find_valid_path(char **paths, char *argv)
 {
@@ -133,21 +55,9 @@ char	**find_valid_path(char **paths, char *argv)
 	return (free_tab(cmd), NULL);
 }
 
-// int	isonly_dot_slash_space(char *argv)
-// {
-// 	int	i;
-
-// 	i = 0;
-// 	while (argv[i] == '.' || argv[i] == '/' || argv[i] == ' ')
-// 		i++;
-// 	if (argv[i])
-// 		return(0);
-// 	return (1);
-// }
-
 void	check_cmds(char **cmd1, char **cmd2)
 {
-	if (cmd1 == NULL || cmd2 == NULL)
+	if (cmd1 == NULL && cmd2 == NULL)
 	{
 		if (cmd1)
 			free_tab(cmd1);
