@@ -6,7 +6,7 @@
 #    By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/01 13:34:53 by miflury           #+#    #+#              #
-#    Updated: 2025/10/09 23:09:08 by miflury          ###   ########.fr        #
+#    Updated: 2026/03/20 12:18:00 by miflury          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -18,7 +18,10 @@ CFLAGS = -Wall -Werror -Wextra -g
 LIBS = ./libft/libft.a
 
 SRC = \
-	main.c
+	main.c \
+	pipex_processes.c \
+	pipex_utils.c \
+	
 
 SRC_BONUS = \
 	

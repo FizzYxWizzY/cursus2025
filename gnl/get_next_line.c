@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/30 16:59:10 by miflury           #+#    #+#             */
-/*   Updated: 2025/12/09 13:03:12 by miflury          ###   ########.fr       */
+/*   Updated: 2025/12/16 13:42:25 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,32 +54,32 @@ char	*get_next_line(int fd)
 	return (read_line(&file, NULL));
 }
 
-#include <stdio.h>
+// #include <stdio.h>
 
-int	main(/*int argc, char **argv*/)
-{
-	char *line;
-	// if (argc != 2)
-	// {
-	// 	printf("Usage: ./a.out <./path_to_file>.\n");
-	// 	return (1);
-	// }
-	// int fd = open(argv[1], O_RDONLY);
-	// if (fd == -1) {
-	// 	printf("cant open the file1.\n");
-	// 	return 1;
-	// }
-	int fd = 1;
-	printf("*---- ---- Test Starting (shouldn't be NULL)---- ----*\n");
-	line = get_next_line(fd);
-	while (line != NULL) {
-		printf("Line: \"%s\"\n", line);
-		free(line);
-		line = get_next_line(fd);
-	}
-	printf("*---- ---- Testing last line (should be NULL) ---- ----*\n");
-	printf("Line: \"%s\"\n", line);
-	close(fd);
-	printf("*---- ---- reached the end of file ---- ----*\n");
-	return (0);		
-}
+// int	main(/*int argc, char **argv*/)
+// {
+// 	char *line;
+// 	// if (argc != 2)
+// 	// {
+// 	// 	printf("Usage: ./a.out <./path_to_file>.\n");
+// 	// 	return (1);
+// 	// }
+// 	// int fd = open(argv[1], O_RDONLY);
+// 	// if (fd == -1) {
+// 	// 	printf("cant open the file1.\n");
+// 	// 	return 1;
+// 	// }
+// 	int fd = 1;
+// 	printf("*---- ---- Test Starting (shouldn't be NULL)---- ----*\n");
+// 	line = get_next_line(fd);
+// 	while (line != NULL) {
+// 		printf("Line: \"%s\"\n", line);
+// 		free(line);
+// 		line = get_next_line(fd);
+// 	}
+// 	printf("*---- ---- Testing last line (should be NULL) ---- ----*\n");
+// 	printf("Line: \"%s\"\n", line);
+// 	close(fd);
+// 	printf("*---- ---- reached the end of file ---- ----*\n");
+// 	return (0);		
+// }
