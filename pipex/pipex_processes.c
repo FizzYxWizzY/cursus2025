@@ -6,11 +6,17 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/17 13:43:03 by miflury           #+#    #+#             */
-/*   Updated: 2026/03/20 14:21:49 by miflury          ###   ########.fr       */
+/*   Updated: 2026/03/20 14:51:01 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "pipex.h"
+
+void	close_fds(int fd[2])
+{
+	close(fd[0]);
+	close(fd[1]);
+}
 
 void	first_process(char *filename, char **cmd, int fd[2], char **envp)
 {
@@ -34,8 +40,7 @@ void	first_process(char *filename, char **cmd, int fd[2], char **envp)
 		if (dup2(infile, 0) == -1 || dup2(fd[1], 1) == -1)
 			return (free_tab(cmd), close(fd[0]), close(fd[1]), close(infile),
 				error("Error: dup2() failed.\n"));
-		close(fd[0]);
-		close(fd[1]);
+		close_fds(fd);
 		execve(cmd[0], cmd, envp);
 		return (free_tab(cmd), close(infile),
 			error("Error: execve() failed.\n"));
@@ -64,8 +69,7 @@ void	last_process(char *filename, char **cmd, int fd[2], char **envp)
 		if (dup2(fd[0], 0) == -1 || dup2(outfile, 1) == -1)
 			return (free_tab(cmd), close(fd[0]), close(fd[1]), close(outfile),
 				error("Error: dup2() failed.\n"));
-		close(fd[0]);
-		close(fd[1]);
+		close_fds(fd);
 		execve(cmd[0], cmd, envp);
 		return (free_tab(cmd), close(outfile),
 			error("Error: execve() failed.\n"));
