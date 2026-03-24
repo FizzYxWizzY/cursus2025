@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/17 13:43:03 by miflury           #+#    #+#             */
-/*   Updated: 2026/03/20 14:51:01 by miflury          ###   ########.fr       */
+/*   Updated: 2026/03/24 12:31:12 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,8 +32,9 @@ void	first_process(char *filename, char **cmd, int fd[2], char **envp)
 	{
 		infile = open(filename, O_RDONLY);
 		if (cmd == NULL)
-			return (close(fd[0]), close(fd[1]), close(infile),
-				error("Error: no valid cmd1.\n"));
+		{
+			return (close(fd[0]), close(fd[1]), close(infile), free_tab(cmd), sleep(2), error("Error: no valid cmd1.\n"));
+		}
 		if (infile == -1)
 			return (free_tab(cmd), close(fd[0]), close(fd[1]),
 				error("Error: cant open() infile.\n"));

@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/08 23:01:01 by miflury           #+#    #+#             */
-/*   Updated: 2026/03/20 14:22:01 by miflury          ###   ########.fr       */
+/*   Updated: 2026/03/24 12:51:58 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,11 +92,11 @@ int	main(int argc, char **argv, char **envp)
 	cmd1 = find_valid_path(paths, argv[2]);
 	cmd2 = find_valid_path(paths, argv[3]);
 	free_tab(paths);
-	check_cmds(cmd1, cmd2);
+	// check_cmds(cmd1, cmd2);
 	if (pipe(fd) == -1)
 		error("Error: pipe() failed.\n");
-	first_process(argv[1], cmd1, fd, envp);
 	last_process(argv[4], cmd2, fd, envp);
+	first_process(argv[1], cmd1, fd, envp);
 	close(fd[0]);
 	close(fd[1]);
 	wait(NULL);
