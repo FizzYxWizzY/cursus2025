@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/20 15:15:17 by miflury           #+#    #+#             */
-/*   Updated: 2026/04/02 18:55:36 by miflury          ###   ########.fr       */
+/*   Updated: 2026/04/02 19:35:58 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,8 +56,5 @@ void	free_tab(char **tab);
 void	free_reel(t_list **s);
 int		is_sorted(t_list *stack, int size);
 void	init_var(t_list **sb, int *i, int *sb_size);
-
-
-
 
 #endif

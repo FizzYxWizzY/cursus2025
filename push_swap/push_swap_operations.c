@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/02 18:10:46 by miflury           #+#    #+#             */
-/*   Updated: 2026/04/02 18:16:39 by miflury          ###   ########.fr       */
+/*   Updated: 2026/04/02 19:35:14 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,26 +32,6 @@ void	pb(t_list **sa, t_list **sb, int size, int *sb_size)
 	*sb_size += 1;
 }
 
-t_list	*del_node(t_list *stack, int size)
-{
-	int	i;
-	t_list *tmp1;
-	t_list *tmp2;
-	
-	i = 0;
-	tmp1 = stack;
-	tmp2 = stack->next;
-	while (i < size - 1)
-	{
-		tmp1 = tmp1->next;
-		++i;
-	}
-	tmp1->next = tmp2;
-	free(stack);
-	stack = tmp2;
-	return (stack);
-}
-
 void	add_back(t_list **sa, t_list *sb, int size, int sb_size)
 {
 	int		i;
@@ -75,4 +55,24 @@ void	add_back(t_list **sa, t_list *sb, int size, int sb_size)
 		--sb_size;
 	}
 	tmpa->next = *sa;
+}
+
+t_list	*del_node(t_list *stack, int size)
+{
+	int	i;
+	t_list *tmp1;
+	t_list *tmp2;
+	
+	i = 0;
+	tmp1 = stack;
+	tmp2 = stack->next;
+	while (i < size - 1)
+	{
+		tmp1 = tmp1->next;
+		++i;
+	}
+	tmp1->next = tmp2;
+	free(stack);
+	stack = tmp2;
+	return (stack);
 }

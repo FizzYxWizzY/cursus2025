@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/02 18:34:50 by miflury           #+#    #+#             */
-/*   Updated: 2026/04/02 18:39:59 by miflury          ###   ########.fr       */
+/*   Updated: 2026/04/02 19:35:44 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,4 +69,3 @@ void	init_var(t_list **sb, int *i, int *sb_size)
 	*i = 0;
 	*sb_size = 0;
 }
-
