@@ -6,7 +6,7 @@
 #    By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/01 13:34:53 by miflury           #+#    #+#              #
-#    Updated: 2025/10/04 15:14:25 by miflury          ###   ########.fr        #
+#    Updated: 2026/03/29 20:57:48 by miflury          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -23,6 +23,7 @@ SRC = \
 	ft_isascii.c \
 	ft_isprint.c \
 	ft_atoi.c \
+	ft_atol.c \
 	ft_memset.c \
 	ft_bzero.c \
 	ft_memcpy.c \
