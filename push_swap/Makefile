@@ -6,7 +6,7 @@
 #    By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/01 13:34:53 by miflury           #+#    #+#              #
-#    Updated: 2026/03/20 15:18:47 by miflury          ###   ########.fr        #
+#    Updated: 2026/04/02 18:53:44 by miflury          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -18,6 +18,14 @@ CFLAGS = -Wall -Werror -Wextra -g
 LIBS = ./libft/libft.a
 
 SRC = \
+	push_swap_operations.c \
+	push_swap_sort_two.c \
+	push_swap_sort_three.c \
+	push_swap_sort_five.c \
+	push_swap_sort_radix.c \
+	push_swap_input_validation.c \
+	push_swap_find_lowest.c \
+	push_swap_utils.c \
 	main.c \
 	
 	
