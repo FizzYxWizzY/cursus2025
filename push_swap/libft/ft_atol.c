@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/29 20:55:20 by miflury           #+#    #+#             */
-/*   Updated: 2026/03/29 20:55:28 by miflury          ###   ########.fr       */
+/*   Updated: 2026/04/03 14:48:44 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,8 +21,8 @@ long	ft_atol(const char *nptr)
 	i = 0;
 	resp = 0;
 	sign = 1;
-	while (nptr[i] == ' ' || nptr[i] == '\t' || nptr[i] == '\v' || \
-	nptr[i] == '\r' || nptr[i] == '\n' || nptr[i] == '\f')
+	while (nptr[i] == ' ' || nptr[i] == '\t' || nptr[i] == '\v'
+		|| nptr[i] == '\r' || nptr[i] == '\n' || nptr[i] == '\f')
 		i++;
 	if (nptr[i] == '+' || nptr[i] == '-')
 	{

@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/02 18:20:40 by miflury           #+#    #+#             */
-/*   Updated: 2026/04/02 18:21:39 by miflury          ###   ########.fr       */
+/*   Updated: 2026/04/03 15:19:14 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,17 +14,23 @@
 
 int	sort_three(char **input)
 {
-	if (ft_atoi(input[0]) < ft_atoi(input[1]) && ft_atoi(input[1]) < ft_atoi(input[2])) // 1 2 3
-	    return (free_tab(input), 0);
-	if (ft_atoi(input[0]) < ft_atoi(input[1]) && ft_atoi(input[0]) > ft_atoi(input[2])) // 2 3 1
+	if (ft_atoi(input[0]) < ft_atoi(input[1])
+		&& ft_atoi(input[1]) < ft_atoi(input[2]))
+		return (free_tab(input), 0);
+	if (ft_atoi(input[0]) < ft_atoi(input[1])
+		&& ft_atoi(input[0]) > ft_atoi(input[2]))
 		return (free_tab(input), write(1, "rra\n", 4), 0);
-	if (ft_atoi(input[0]) > ft_atoi(input[2]) && ft_atoi(input[1]) < ft_atoi(input[2])) // 3 1 2
+	if (ft_atoi(input[0]) > ft_atoi(input[2])
+		&& ft_atoi(input[1]) < ft_atoi(input[2]))
 		return (free_tab(input), write(1, "ra\n", 3), 0);
-	if (ft_atoi(input[0]) < ft_atoi(input[1]) && ft_atoi(input[1]) > ft_atoi(input[2])) // 1 3 2
+	if (ft_atoi(input[0]) < ft_atoi(input[1])
+		&& ft_atoi(input[1]) > ft_atoi(input[2]))
 		return (free_tab(input), write(1, "sa\nra\n", 6), 0);
-	if (ft_atoi(input[0]) > ft_atoi(input[1]) && ft_atoi(input[1]) < ft_atoi(input[2])) // 2 1 3
+	if (ft_atoi(input[0]) > ft_atoi(input[1])
+		&& ft_atoi(input[1]) < ft_atoi(input[2]))
 		return (free_tab(input), write(1, "sa\n", 3), 0);
-	if (ft_atoi(input[0]) > ft_atoi(input[1]) && ft_atoi(input[1]) > ft_atoi(input[2])) // 3 2 1
+	if (ft_atoi(input[0]) > ft_atoi(input[1])
+		&& ft_atoi(input[1]) > ft_atoi(input[2]))
 		return (free_tab(input), write(1, "sa\nrra\n", 7), 0);
 	return (0);
 }

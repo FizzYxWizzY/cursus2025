@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/02 18:50:02 by miflury           #+#    #+#             */
-/*   Updated: 2026/04/02 18:52:54 by miflury          ###   ########.fr       */
+/*   Updated: 2026/04/03 14:49:57 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 int	lowest_num(int tab[], int size)
 {
 	int	i;
-	int low;
+	int	low;
 
 	i = 1;
 	low = tab[0];
@@ -31,7 +31,7 @@ int	lowest_num(int tab[], int size)
 int	next_lowest_num(int tab[], int size, int last)
 {
 	int	i;
-	int low;
+	int	low;
 
 	i = 0;
 	low = INT_MAX;
@@ -49,7 +49,7 @@ int	next_lowest_num(int tab[], int size, int last)
 
 int	find_num(int tab[], int size, int num)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (i < size)
@@ -67,7 +67,7 @@ char	**stack_to_list(t_list *sa)
 
 	input = malloc(sizeof(char *) * 4);
 	if (!input)
-		error("Error: malloc failed.\n");
+		error("Error\n");
 	input[0] = ft_itoa(*(int *)sa->content);
 	input[1] = ft_itoa(*(int *)sa->next->content);
 	input[2] = ft_itoa(*(int *)sa->next->next->content);

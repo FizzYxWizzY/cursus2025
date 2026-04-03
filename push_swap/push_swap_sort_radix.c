@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/02 18:24:11 by miflury           #+#    #+#             */
-/*   Updated: 2026/04/02 19:35:24 by miflury          ###   ########.fr       */
+/*   Updated: 2026/04/03 15:16:05 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,9 @@
 
 void	radix_sort(t_list **sa, int size)
 {
-	int	i;
-	int	shift;
-	int	sb_size;
+	int		i;
+	int		shift;
+	int		sb_size;
 	t_list	*sb;
 
 	shift = 0;

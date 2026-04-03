@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/02 18:10:46 by miflury           #+#    #+#             */
-/*   Updated: 2026/04/02 19:35:14 by miflury          ###   ########.fr       */
+/*   Updated: 2026/04/03 15:15:03 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ void	ra(t_list **sa)
 void	pb(t_list **sa, t_list **sb, int size, int *sb_size)
 {
 	t_list	*node;
-	
+
 	write(1, "pb\n", 3);
 	node = ft_lstnew((*sa)->content);
 	if (!*sb)
@@ -37,7 +37,7 @@ void	add_back(t_list **sa, t_list *sb, int size, int sb_size)
 	int		i;
 	t_list	*tmpa;
 	t_list	*tmpb;
-	
+
 	i = 0;
 	tmpa = *sa;
 	while (i < size - 1)
@@ -45,7 +45,7 @@ void	add_back(t_list **sa, t_list *sb, int size, int sb_size)
 		tmpa = tmpa->next;
 		++i;
 	}
-	while(sb_size)
+	while (sb_size)
 	{
 		write(1, "pa\n", 3);
 		tmpb = sb->next;
@@ -59,10 +59,10 @@ void	add_back(t_list **sa, t_list *sb, int size, int sb_size)
 
 t_list	*del_node(t_list *stack, int size)
 {
-	int	i;
-	t_list *tmp1;
-	t_list *tmp2;
-	
+	int		i;
+	t_list	*tmp1;
+	t_list	*tmp2;
+
 	i = 0;
 	tmp1 = stack;
 	tmp2 = stack->next;
