@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/30 10:59:08 by miflury           #+#    #+#             */
-/*   Updated: 2025/11/13 13:59:49 by miflury          ###   ########.fr       */
+/*   Updated: 2026/04/14 15:39:22 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,8 +59,6 @@ t_img	make_frame(t_game *game,t_img *perso)
 		}
 		++y;
 	}
-
-	
 	return (frame);
 }
 
@@ -87,6 +85,7 @@ void	build_stage(t_game *game)
 	if (!wall.image)
 	{
 		write(2, "Error: failed to load XPM\n", 26);
+		mlx_destroy_image(game->mlx.mlx, ground.image);
     	return ;
 	}
 	wall.pixels = mlx_get_data_addr(wall.image, &wall.bits_per_pixel, &wall.line_length, &wall.endian);

@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/30 10:56:25 by miflury           #+#    #+#             */
-/*   Updated: 2025/11/14 01:11:00 by miflury          ###   ########.fr       */
+/*   Updated: 2026/04/14 20:03:07 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,6 @@ void	init_mlx(t_mlx *mlx, char **map, t_camera *cam)
 	x = ft_strlen(map[0]);
 	while (map[y])
 		++y;
-	
 	mlx->mlx = mlx_init();
 	if (x > 10)
 		x = 10;
@@ -109,10 +108,7 @@ void	load_animations(t_mlx *mlx, t_img *idle, t_img *revidle, t_img *run, t_img 
 	sprite.image = mlx_xpm_file_to_image(mlx->mlx, "./img/FinnSprite64.xpm",
 		&sprite.img_width, &sprite.img_height);
 	if (!sprite.image)
-	{
-    	write(2, "Error: failed to load XPM\n", 26);
-    	return ;
-	}
+    	return ((void)write(2, "Error: failed to load XPM\n", 26));
 	sprite.pixels = mlx_get_data_addr(sprite.image, &sprite.bits_per_pixel,
 		&sprite.line_length, &sprite.endian);
 	while (i < 9)

@@ -6,7 +6,7 @@ static char *result[] = {
 ". c #C99928",
 "X c #FFEB4B",
 "o c #FFFEDE",
-"O c None",
+"O c #FF00FF",
 /* pixels */
 "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
 "OOOOOOOOOO           OOOOOOOOO",
