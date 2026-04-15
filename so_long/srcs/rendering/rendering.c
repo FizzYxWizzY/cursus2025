@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/28 15:23:51 by miflury           #+#    #+#             */
-/*   Updated: 2025/11/03 23:46:08 by miflury          ###   ########.fr       */
+/*   Updated: 2026/04/15 16:08:33 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,8 +20,7 @@ void	rendering(t_game *game)
 {
 	init_player(&game->player, game->map);
 	init_mlx(&game->mlx, game->map, &game->cam);
-	load_animations(&game->mlx, game->idle,
-		game->revidle, game->run, game->revrun);
+	load_animations(game);
 	build_stage(game);
 	game->frame = 0;
 	// game loop a ~30fps (a retest en 60fps en cluster)

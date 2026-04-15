@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/30 10:59:08 by miflury           #+#    #+#             */
-/*   Updated: 2026/04/14 15:39:22 by miflury          ###   ########.fr       */
+/*   Updated: 2026/04/15 16:08:33 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,15 @@ t_img	make_frame(t_game *game,t_img *perso)
 	int		src_pixel;
 	int		dst_pixel;
 	t_img	frame;
+	struct timeval now;
+	int		coin_frame_idx;
+	int		float_offset_y;
+	long	time_ms;
+
+	gettimeofday(&now, NULL);
+	time_ms = (now.tv_sec * 1000) + (now.tv_usec / 1000);
+	coin_frame_idx = (time_ms / 150) % 6;
+	float_offset_y = (int)(sin(time_ms / 300.0) * 6.0);
 	// copy bg to frame
 	y = 0;
 	frame.image = mlx_new_image(game->mlx.mlx, game->cam.width, game->cam.height);
@@ -35,6 +44,33 @@ t_img	make_frame(t_game *game,t_img *perso)
 			src_pixel = ((y + game->cam.offset_y) * game->background.line_length) +  ((x + game->cam.offset_x) * (game->background.bits_per_pixel / 8));
 			dst_pixel = (y * frame.line_length) + (x * (frame.bits_per_pixel / 8));
 			*(int *)(frame.pixels + dst_pixel) = *(int *)(game->background.pixels + src_pixel);
+			
+			if (game->map[(y + game->cam.offset_y) / 64][(x + game->cam.offset_x) / 64] == 'C')
+			{
+				int cx = (x + game->cam.offset_x) % 64;
+				int cy = (y + game->cam.offset_y) % 64;
+				t_img *c_frame = &game->coin[coin_frame_idx];
+				int start_x = (64 - c_frame->img_width) / 2;
+				int start_y = ((64 - c_frame->img_height) / 2) + float_offset_y;
+				if (cx >= start_x && cx < start_x + c_frame->img_width && cy >= start_y && cy < start_y + c_frame->img_height)
+				{
+					int img_x = cx - start_x;
+					int img_y = cy - start_y;
+					int cp = (img_y * c_frame->line_length) + img_x * (c_frame->bits_per_pixel / 8);
+					if (get_pixel_color(c_frame, img_x, img_y) != 0xFF00FF)
+						*(int *)(frame.pixels + dst_pixel) = *(int *)(c_frame->pixels + cp);
+				}
+			}
+			else if (game->map[(y + game->cam.offset_y) / 64][(x + game->cam.offset_x) / 64] == 'E')
+			{
+				int cx = (x + game->cam.offset_x) % 64;
+				int cy = (y + game->cam.offset_y) % 64;
+				int p_idx = (game->coins_collected == game->coins_total) ? coin_frame_idx : 0;
+				t_img *p_frame = &game->portal[p_idx];
+				int cp = (cy * p_frame->line_length) + cx * (p_frame->bits_per_pixel / 8);
+				if (get_pixel_color(p_frame, cx, cy) != 0xFF00FF)
+					*(int *)(frame.pixels + dst_pixel) = *(int *)(p_frame->pixels + cp);
+			}
 			++x;
 		}
 		++y;
@@ -71,6 +107,8 @@ void	build_stage(t_game *game)
 	t_img	ground;
 	t_img	wall;
 
+	game->coins_total = 0;
+	game->coins_collected = 0;
 	ground.image = mlx_xpm_file_to_image(game->mlx.mlx, "./img/Wooden_Floor_64x64.xpm",
 		&ground.img_width, &ground.img_height);
 	if (!ground.image)
@@ -115,6 +153,8 @@ void	build_stage(t_game *game)
 				src_pixel = ((y % 64) * ground.line_length) +  ((x % 64) * (ground.bits_per_pixel / 8));
 				dst_pixel = (y * game->background.line_length) + (x * (game->background.bits_per_pixel / 8));
 				*(int *)(game->background.pixels + dst_pixel) = *(int *)(ground.pixels + src_pixel);
+				if (game->map[y / 64][x / 64] == 'C' && x % 64 == 0 && y % 64 == 0)
+					game->coins_total++;
 			}
 			else if (game->map[y / 64][x / 64] == '1')
 			{
@@ -149,7 +189,7 @@ int update_game(t_game *game)
 	if (now_ms - last_anim >= 250)
 	{
 		last_anim = now_ms;
-		game->frame = (game->frame + 1) % 9;
+		game->frame++;
 		if (game->player.is_moving)
 			printf("steps: %d.\n", ++game->player.steps);
 	}
@@ -176,21 +216,27 @@ int update_game(t_game *game)
 	if (game->cam.offset_y > game->background.img_height - game->cam.height)
 		game->cam.offset_y = game->background.img_height - game->cam.height;
 
+	if (game->map[((game->player.pos_y + 32) / 64)][(game->player.pos_x + 32) / 64] == 'C')
+	{
+		game->map[((game->player.pos_y + 32) / 64)][(game->player.pos_x + 32) / 64] = '0';
+		game->coins_collected++;
+		printf("Coins collected: %d / %d\n", game->coins_collected, game->coins_total);
+	}
+	else if (game->map[((game->player.pos_y + 32) / 64)][(game->player.pos_x + 32) / 64] == 'E' && game->coins_collected == game->coins_total)
+	{
+		printf("You won!\n");
+		exit(0);
+	}
+
 	t_img *anim;
 	if (game->player.is_moving && game->player.rev)
-	{
-		game->frame = game->frame % 6;
-		anim = &game->revrun[game->frame];
-	}
+		anim = &game->revrun[game->frame % 6];
 	else if (game->player.is_moving && !game->player.rev)
-	{
-		game->frame = game->frame % 6;
-		anim = &game->run[game->frame];
-	}
+		anim = &game->run[game->frame % 6];
 	else if (!game->player.is_moving && game->player.rev)
-		anim = &game->revidle[game->frame];
+		anim = &game->revidle[game->frame % 9];
 	else if (!game->player.is_moving && !game->player.rev)
-		anim = &game->idle[game->frame];
+		anim = &game->idle[game->frame % 9];
 
 	t_img frame = make_frame(game, anim);
 	// mlx_clear_window(game->mlx.mlx, game->mlx.mlx_win);

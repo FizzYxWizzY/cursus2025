@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 23:07:15 by miflury           #+#    #+#             */
-/*   Updated: 2025/11/13 11:42:20 by miflury          ###   ########.fr       */
+/*   Updated: 2026/04/15 16:08:33 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -131,10 +131,14 @@ typedef struct s_game
     t_img		revidle[9];
     t_img		run[6];
     t_img		revrun[6];
+    t_img       coin[6];
+    t_img       portal[6];
     t_img		background;
     t_move		player;
 	t_camera	cam;
     int			frame;
+    int         coins_total;
+    int         coins_collected;
 }			t_game;
 
 // utils
@@ -164,7 +168,7 @@ void	rendering(t_game *game);
 void	init_mlx(t_mlx *mlx, char **map, t_camera *cam);
 t_img	get_frame(void *mlx, t_img *sheet, int fwidth, int fheight, int findex);
 t_img	get_revframe(void *mlx, t_img *sheet, int fwidth, int fheight, int findex);
-void	load_animations(t_mlx *mlx, t_img *idle, t_img *revidle, t_img *run, t_img *revrun);
+void	load_animations(t_game *game);
 t_img	make_frame(t_game *game, t_img *perso);
 void	build_stage(t_game *game);
 int		update_game(t_game *game);
