@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/06 22:32:17 by miflury           #+#    #+#             */
-/*   Updated: 2026/05/06 23:40:07 by miflury          ###   ########.fr       */
+/*   Updated: 2026/05/06 23:53:29 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,6 +83,9 @@ void	init_portal_frame(t_game *g, int i)
 		g->portal[i].pixels = mlx_get_data_addr(g->portal[i].image,
 			&g->portal[i].bpp, &g->portal[i].l_len, &g->portal[i].endian);
 }
+
+
+
 
 void	copy_portal_pixels(t_game *g, t_img *p, int i)
 {

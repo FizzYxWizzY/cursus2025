@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/06 19:01:32 by miflury           #+#    #+#             */
-/*   Updated: 2026/05/06 21:46:09 by miflury          ###   ########.fr       */
+/*   Updated: 2026/05/06 23:53:03 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -111,6 +111,8 @@ void	cleanup_images(t_game *game, t_img *ground, t_img *wall)
 	mlx_destroy_image(game->mlx.mlx, ground->image);
 	mlx_destroy_image(game->mlx.mlx, wall->image);
 }
+
+
 
 void	build_stage(t_game *game)
 {

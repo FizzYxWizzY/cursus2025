@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/06 19:14:13 by miflury           #+#    #+#             */
-/*   Updated: 2026/05/06 21:44:54 by miflury          ###   ########.fr       */
+/*   Updated: 2026/05/06 23:53:50 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,6 +112,9 @@ void	render_background_with_overlays(t_game *g, t_img *frame, t_anim *anim)
 		++y;
 	}
 }
+
+
+
 
 void	render_player(t_game *g, t_img *f, t_img *perso)
 {
