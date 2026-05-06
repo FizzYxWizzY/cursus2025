@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 23:06:18 by miflury           #+#    #+#             */
-/*   Updated: 2025/10/30 11:42:01 by miflury          ###   ########.fr       */
+/*   Updated: 2026/04/16 09:53:30 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,25 +18,13 @@
 int	main(int argc, char **argv)
 {
 	t_game	game;
-	int		i;
-	
+
 	if (argc != 2)
-	{
-		write(2, "Usage: ./so_long <./maps/file.ber>.\n", 36);
-		return (1);
-	}
+		error("Usage: ./so_long <./maps/file.ber>.\n");
 	game.map = parsing(argv[1]);
 	if (game.map == NULL)
 		return (1);
-	i = 0;
-	while (game.map[i])
-	{
-		printf("map: \'%s\'\n", game.map[i]);
-		++i;
-	}
-	// anime loop
 	rendering(&game);	
-	
 	free_tab(game.map);
 	return (0);
 }

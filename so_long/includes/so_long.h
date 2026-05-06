@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 23:07:15 by miflury           #+#    #+#             */
-/*   Updated: 2026/04/15 16:38:43 by miflury          ###   ########.fr       */
+/*   Updated: 2026/04/16 09:39:50 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -143,6 +143,7 @@ typedef struct s_game
 
 // utils
 
+void	error(char *msg);
 void	free_tab(char **tab);
 void	init_player(t_move  *player, char **map);
 int		get_pixel_color(t_img *img, int x, int y);
@@ -171,8 +172,8 @@ t_img	get_revframe(void *mlx, t_img *sheet, int fwidth, int fheight, int findex)
 void	load_animations(t_game *game);
 t_img	make_frame(t_game *game, t_img *perso);
 void	build_stage(t_game *game);
-int		update_game(t_game *game);
-
+int             update_game(t_game *game);
+int             clean_exit(t_game *game);
 
 // key handling
 

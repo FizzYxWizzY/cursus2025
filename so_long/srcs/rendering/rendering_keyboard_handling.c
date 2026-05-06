@@ -6,21 +6,30 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/30 11:02:24 by miflury           #+#    #+#             */
-/*   Updated: 2025/10/30 13:01:34 by miflury          ###   ########.fr       */
+/*   Updated: 2026/05/05 23:59:18 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/so_long.h"
 
+void up(t_game *game)
+{
+	game->player.down = 0;
+	game->player.up = 1;
+}
+
+void down(t_game *game)
+{
+	game->player.up = 0;
+	game->player.down = 1;
+}
+
 int	key_down(int keycode, t_game *game)
 {
 	if (keycode == KEY_ESC)
-		exit (0);
+		clean_exit(game);
 	if (keycode == KEY_UP || keycode == KEY_W)
-	{
-		game->player.down = 0;
-		game->player.up = 1;
-	}
+		up(game);
 	else if (keycode == KEY_LEFT || keycode == KEY_A)
 	{
 		game->player.right = 0;
@@ -28,17 +37,15 @@ int	key_down(int keycode, t_game *game)
 		game->player.rev = 1;
 	}
 	else if (keycode == KEY_DOWN || keycode == KEY_S)
-	{
-		game->player.up = 0;
-		game->player.down = 1;
-	}
+		down(game);
 	else if (keycode == KEY_RIGHT || keycode == KEY_D)
 	{
 		game->player.left = 0;
 		game->player.right = 1;
 		game->player.rev = 0;
 	}
-	if (game->player.left || game->player.right || game->player.up || game->player.down)
+	if (game->player.left || game->player.right
+		|| game->player.up || game->player.down)
 		game->player.is_moving = 1;
 	return (0);
 }

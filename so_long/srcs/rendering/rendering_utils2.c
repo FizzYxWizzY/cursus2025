@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/30 10:59:08 by miflury           #+#    #+#             */
-/*   Updated: 2026/04/15 16:38:43 by miflury          ###   ########.fr       */
+/*   Updated: 2026/04/15 18:03:19 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -220,12 +220,12 @@ int update_game(t_game *game)
 	{
 		game->map[((game->player.pos_y + 32) / 64)][(game->player.pos_x + 32) / 64] = '0';
 		game->coins_collected++;
-		printf("Coins collected: %d / %d\n", game->coins_collected, game->coins_total);
+		// printf("Coins collected: %d / %d\n", game->coins_collected, game->coins_total);
 	}
 	else if (game->map[((game->player.pos_y + 32) / 64)][(game->player.pos_x + 32) / 64] == 'E' && game->coins_collected == game->coins_total)
 	{
 		printf("You won!\n");
-		exit(0);
+		clean_exit(game);
 	}
 
 	t_img *anim;

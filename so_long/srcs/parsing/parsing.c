@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/23 00:27:21 by miflury           #+#    #+#             */
-/*   Updated: 2025/10/28 15:35:43 by miflury          ###   ########.fr       */
+/*   Updated: 2026/04/16 19:00:42 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,6 +45,24 @@ void	floodfill(char **map, int x, int y, int *pce)
 	floodfill(map, x, y - 1, pce);
 }
 
+void	check_map_conditions_part_1(char **map, int count, int *pce)
+{
+	if (!map[0])
+		return (free(map), error("Error: invalid map.\n"));
+	if (!is_same_lenght(map))
+		return (free_tab(map), error("Error:lines len not the same\n"));
+	if (!is_only_walls(map[0]) || !is_only_walls(map[count - 1]))
+		return (free_tab(map),
+		error("Error: first/last line is not only walls.\n"));
+	if (!is_only_walls_but_vertical(map))
+		return (free_tab(map),
+		error("not all lines start/finish with walls.\n"));
+	if (!is_valid_chars(map))
+		return (free_tab(map), error("Error: invalid char in map.\n"));
+	count_pce(map, (int *)pce);
+	if (!is_valid_pce((int *)pce))
+		return (free_tab(map), error("Error: invalid amount of P,C,E.\n"));
+}
 
 char	**parsing(char *path)
 {
@@ -56,54 +74,20 @@ char	**parsing(char *path)
 
 	map_copy = NULL;
 	if (!is_valid_path(path))
-		return (NULL);	
+		error("Error: invalid path.\n");
 	count = count_lines(path);
 	if (count < 3)
-		return (NULL);
+		error("Error: invalid map.\n");
 	map = malloc(sizeof(char *) * (count + 1));
 	copy_map(map, path);
-	if (!is_only_walls(map[0]) || !is_only_walls(map[count - 1]))
-	{
-		printf("first/last line not only walls.\n");
-		free_tab(map);
-		return (NULL);
-	}
-	if (!is_same_lenght(map))
-	{
-		printf("not all lines len are the same.\n");
-		free_tab(map);
-		return (NULL);
-	}
-	if (!is_only_walls_but_vertical(map))
-	{
-		printf("not all lines start/finish with walls.\n");
-		free_tab(map);
-		return (NULL);
-	}
-	if (!is_valid_chars(map))
-	{
-		printf("invalid char in map.\n");
-		free_tab(map);
-		return (NULL);
-	}
-	count_pce(map, (int *)pce);
-	if (!is_valid_pce((int *)pce))
-	{
-		printf("invalid amount of P,C,E.\n");
-		free_tab(map);
-		return (NULL);
-	}
+	check_map_conditions_part_1(map, count, (int*)pce);
 	map_copy = malloc(sizeof(char *) * (count + 1));
 	copy_map(map_copy, path);
 	find_start(map_copy, (int *)start_xy);
 	floodfill(map_copy, start_xy[0], start_xy[1], (int *)pce);
 	if (pce[0] != 0 || pce[1] != 0 || pce[2] != 0)
-	{
-		printf("floodfill didnt reach everything.\n");
-		free_tab(map);
-		free_tab(map_copy);
-		return (NULL);
-	}
+		return (free_tab(map), free_tab(map_copy),
+		error("floodfill didnt reach everything.\n"), NULL);
 	free_tab(map_copy);
 	return (map);
 }

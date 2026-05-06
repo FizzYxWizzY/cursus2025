@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/23 03:33:04 by miflury           #+#    #+#             */
-/*   Updated: 2025/10/30 00:56:35 by miflury          ###   ########.fr       */
+/*   Updated: 2026/05/06 00:14:05 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,7 @@ int	count_lines(char *path)
 	int		count;
 	char	*line;
 	int		fd;
+
 	count = 0;
 	line = NULL;
 	fd = open(path, O_RDONLY);
@@ -42,6 +43,7 @@ int	count_lines(char *path)
 		free(line);
 		line = get_next_line(fd);
 	}
+	close(fd);
 	return (count);
 }
 
@@ -71,19 +73,13 @@ void	copy_map(char **map, char *path)
 	i = 0;
 	fd = open(path, O_RDONLY);
 	if (fd == -1)
-	{
-		printf("Cant open in copy_map.\n");
-		return ;
-	}
+		error("Error: Cant open in copy_map.\n");
 	map[i] = get_next_line(fd);
+	if (!map[i])
+		return ((void)close(fd));
 	len = ft_strlen(map[i]);
 	if (map[i] && len < 4)
-	{
-		free(map[i]);
-		map[i] = NULL;
-		close(fd);
-		return ;
-	}
+		return (free(map[i]), map[i] = NULL, (void)close(fd));
 	while (map[i] != NULL)
 	{
 		if (map[i][ft_strlen(map[i]) - 1] == '\n')

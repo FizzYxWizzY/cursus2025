@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/30 10:56:25 by miflury           #+#    #+#             */
-/*   Updated: 2026/04/15 16:38:43 by miflury          ###   ########.fr       */
+/*   Updated: 2026/05/06 18:54:21 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,61 +43,67 @@ int get_pixel_color(t_img *img, int x, int y)
 
 t_img	get_frame(void *mlx, t_img *sheet, int fwidth, int fheight, int findex)
 {
-	int		x;
-	int		y;
+	int		xy[2];
 	int		src_x;
 	int		src_pixel;
 	int		dst_pixel;
 	t_img	frame;
 
-	y = 0;
+	xy[1] = 0;
 	frame.image = mlx_new_image(mlx, fwidth, fheight);
 	frame.pixels = mlx_get_data_addr(frame.image,
 		&frame.bits_per_pixel, &frame.line_length, &frame.endian);
 	src_x = findex * fwidth;
-	while (y < fheight)
+	while (xy[1] < fheight)
 	{
-		x = 0;
-		while (x < fwidth)
+		xy[0] = 0;
+		while (xy[0] < fwidth)
 		{
-			src_pixel = (y * sheet->line_length) + (src_x + x) * (sheet->bits_per_pixel / 8);
-			dst_pixel = (y * frame.line_length) + x * (frame.bits_per_pixel / 8);
+			src_pixel = (xy[1] * sheet->line_length) + (src_x + xy[0]) * (sheet->bits_per_pixel / 8);
+			dst_pixel = (xy[1] * frame.line_length) + xy[0] * (frame.bits_per_pixel / 8);
 			*(int *)(frame.pixels + dst_pixel) = *(int *)(sheet->pixels + src_pixel);
-			++x;
+			++xy[0];
 		}
-		++y;
+		++xy[1];
 	}
 	return (frame);
 }
 
 t_img	get_revframe(void *mlx, t_img *sheet, int fwidth, int fheight, int findex)
 {
-	int		x;
-	int		y;
+	int		xy[2];
 	int		src_x;
 	int		src_pixel;
 	int		dst_pixel;
 	t_img	frame;
 
-	y = 0;
+	xy[1] = 0;
 	frame.image = mlx_new_image(mlx, fwidth, fheight);
 	frame.pixels = mlx_get_data_addr(frame.image,
 		&frame.bits_per_pixel, &frame.line_length, &frame.endian);
 	src_x = findex * fwidth;
-	while (y < fheight)
+	while (xy[1] < fheight)
 	{
-		x = 0;
-		while (x < fwidth)
+		xy[0] = 0;
+		while (xy[0] < fwidth)
 		{
-			src_pixel = (y * sheet->line_length) + (src_x + x) * (sheet->bits_per_pixel / 8);
-			dst_pixel = (y * frame.line_length) + ((fwidth - 1) - x) * (frame.bits_per_pixel / 8);
+			src_pixel = (xy[1] * sheet->line_length) + (src_x + xy[0]) * (sheet->bits_per_pixel / 8);
+			dst_pixel = (xy[1] * frame.line_length) + ((fwidth - 1) - xy[0]) * (frame.bits_per_pixel / 8);
 			*(int *)(frame.pixels + dst_pixel) = *(int *)(sheet->pixels + src_pixel);
-			++x;
+			++xy[0];
 		}
-		++y;
+		++xy[1];
 	}
 	return (frame);
 }
+
+
+
+
+
+
+
+
 
 void	load_animations(t_game *game)
 {
