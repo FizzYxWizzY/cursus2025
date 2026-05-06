@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 23:07:15 by miflury           #+#    #+#             */
-/*   Updated: 2026/04/16 09:39:50 by miflury          ###   ########.fr       */
+/*   Updated: 2026/05/06 21:42:08 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,8 +94,8 @@ typedef struct s_img
 {
 	void	*image;
 	char	*pixels;
-	int		bits_per_pixel;
-	int		line_length;
+	int		bpp;
+	int		l_len;
 	int		endian;
 	int		img_width;
 	int		img_height;
@@ -104,8 +104,8 @@ typedef struct s_img
 typedef struct s_move
 {
 	int		steps;
-	int		pos_x;
-	int		pos_y;
+	int		x;
+	int		y;
 	bool	is_moving;
 	bool	rev;
 	bool	up;
@@ -118,8 +118,8 @@ typedef struct s_camera
 {
 	int	width;
 	int	height;
-	int	offset_x;
-	int	offset_y;
+	int	x;
+	int	y;
 
 }			t_camera;
 
@@ -139,7 +139,13 @@ typedef struct s_game
     int			frame;
     int         coins_total;
     int         coins_collected;
-}			t_game;
+}				t_game;
+
+typedef struct s_anim
+{
+	int	coin_frame_idx;
+	int	float_offset_y;
+}		t_anim;
 
 // utils
 

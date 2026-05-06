@@ -6,7 +6,7 @@
 #    By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/10/13 22:56:05 by miflury           #+#    #+#              #
-#    Updated: 2026/04/16 09:40:14 by miflury          ###   ########.fr        #
+#    Updated: 2026/05/06 20:35:05 by miflury          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -39,7 +39,9 @@ SRCS	=	srcs/main.c \
 			srcs/rendering/rendering_utils1.c \
 			srcs/rendering/rendering_utils2.c \
 			srcs/rendering/rendering_keyboard_handling.c \
-
+			srcs/rendering/rendering_build_stage.c \
+			srcs/rendering/rendering_make_frame.c \
+			srcs/rendering/rendering_update_game.c \
 			
 
 all: $(NAME)
