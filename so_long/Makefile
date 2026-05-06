@@ -6,7 +6,7 @@
 #    By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/10/13 22:56:05 by miflury           #+#    #+#              #
-#    Updated: 2026/05/06 20:35:05 by miflury          ###   ########.fr        #
+#    Updated: 2026/05/06 22:46:36 by miflury          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -42,6 +42,7 @@ SRCS	=	srcs/main.c \
 			srcs/rendering/rendering_build_stage.c \
 			srcs/rendering/rendering_make_frame.c \
 			srcs/rendering/rendering_update_game.c \
+			srcs/rendering/rendering_load_animations.c \
 			
 
 all: $(NAME)
