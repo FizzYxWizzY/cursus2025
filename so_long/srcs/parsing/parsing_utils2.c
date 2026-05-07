@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/23 03:34:35 by miflury           #+#    #+#             */
-/*   Updated: 2025/10/28 15:40:30 by miflury          ###   ########.fr       */
+/*   Updated: 2026/05/07 13:52:25 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ bool	is_same_lenght(char **map)
 	return (1);
 }
 
-bool is_only_walls_but_vertical(char **map)
+bool	is_only_walls_but_vertical(char **map)
 {
 	int	i;
 	int	left;
@@ -62,7 +62,7 @@ void	count_pce(char **map, int *pce)
 {
 	int	i;
 	int	j;
-	
+
 	pce[0] = 0;
 	pce[1] = 0;
 	pce[2] = 0;

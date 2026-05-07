@@ -6,19 +6,19 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/30 11:02:24 by miflury           #+#    #+#             */
-/*   Updated: 2026/05/05 23:59:18 by miflury          ###   ########.fr       */
+/*   Updated: 2026/05/07 14:01:20 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/so_long.h"
 
-void up(t_game *game)
+void	up(t_game *game)
 {
 	game->player.down = 0;
 	game->player.up = 1;
 }
 
-void down(t_game *game)
+void	down(t_game *game)
 {
 	game->player.up = 0;
 	game->player.down = 1;

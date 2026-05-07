@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/30 10:59:08 by miflury           #+#    #+#             */
-/*   Updated: 2026/05/06 21:29:51 by miflury          ###   ########.fr       */
+/*   Updated: 2026/05/07 14:12:57 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,9 @@
 // TODO: make_frame: change frame to screen size instead of map size.
 // less to draw -> quicker frame build
 
-void	init_player(t_move  *player, char **map)
+void	init_player(t_move *player, char **map)
 {
-	int xy[2];
+	int	xy[2];
 
 	find_start(map, (int *)xy);
 	player->x = xy[0] * 64;

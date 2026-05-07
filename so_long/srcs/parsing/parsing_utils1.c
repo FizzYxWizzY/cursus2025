@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/23 03:33:04 by miflury           #+#    #+#             */
-/*   Updated: 2026/05/06 00:14:05 by miflury          ###   ########.fr       */
+/*   Updated: 2026/05/07 13:55:08 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,7 +99,7 @@ bool	is_valid_chars(char **map)
 	while (map[i])
 	{
 		j = 0;
-		while(map[i][j])
+		while (map[i][j])
 		{
 			if (map[i][j] != '1' && map[i][j] != '0' && map[i][j] != 'C'
 				&& map[i][j] != 'P' && map[i][j] != 'E')

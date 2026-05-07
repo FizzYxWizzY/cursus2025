@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 23:06:18 by miflury           #+#    #+#             */
-/*   Updated: 2026/04/16 09:53:30 by miflury          ###   ########.fr       */
+/*   Updated: 2026/05/07 13:51:43 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ int	main(int argc, char **argv)
 	game.map = parsing(argv[1]);
 	if (game.map == NULL)
 		return (1);
-	rendering(&game);	
+	rendering(&game);
 	free_tab(game.map);
 	return (0);
 }

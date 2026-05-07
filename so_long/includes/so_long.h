@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 23:07:15 by miflury           #+#    #+#             */
-/*   Updated: 2026/05/06 21:42:08 by miflury          ###   ########.fr       */
+/*   Updated: 2026/05/07 18:33:05 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -173,13 +173,33 @@ bool	is_valid_chars(char **map);
 
 void	rendering(t_game *game);
 void	init_mlx(t_mlx *mlx, char **map, t_camera *cam);
-t_img	get_frame(void *mlx, t_img *sheet, int fwidth, int fheight, int findex);
-t_img	get_revframe(void *mlx, t_img *sheet, int fwidth, int fheight, int findex);
+t_img	get_frame(void *mlx, t_img *sheet, int fwidthheight[2], int findex);
+t_img	get_revframe(void *mlx, t_img *sheet, int fwidthheight[2], int findex);
 void	load_animations(t_game *game);
 t_img	make_frame(t_game *game, t_img *perso);
 void	build_stage(t_game *game);
-int             update_game(t_game *game);
-int             clean_exit(t_game *game);
+int		update_game(t_game *game);
+int		clean_exit(t_game *game);
+void	load_images(t_game *game, t_img *ground, t_img *wall);
+void	create_background(t_game *game);
+void	render_pixel(t_game *game, t_img *ground, t_img *wall, int *xy);
+void	render_background(t_game *game, t_img *ground, t_img *wall);
+void	cleanup_images(t_game *game, t_img *ground, t_img *wall);
+void	load_player_sprite(t_game *game, t_img *sprite);
+void	load_player_animations(t_game *game, t_img *sprite);
+void	load_coin_animations(t_game *g);
+void	load_portal_sheet(t_game *game, t_img *p_sheet);
+void	init_portal_frame(t_game *g, int i);
+void	init_frame(t_game *game, t_img *frame, t_anim *anim);
+void	copy_background_pixel(t_game *game, t_img *frame, int x, int y);
+void	render_coin_overlay(t_game *g, t_img *f, int xy[2], t_anim *anim);
+void	render_portal_overlay(t_game *g, t_img *f, int xy[2], t_anim *anim);
+void	render_background_with_overlays(t_game *g, t_img *frame, t_anim *anim);
+int		should_update_frame(long *last_frame, long now_ms);
+void	update_animation(t_game *game, long *last_anim, long now_ms);
+void	move_player(t_game *game);
+void	update_camera(t_game *game);
+void	check_interactions(t_game *g);
 
 // key handling
 
