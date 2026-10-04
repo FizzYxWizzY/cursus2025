@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/03 20:52:16 by miflury           #+#    #+#             */
-/*   Updated: 2026/10/03 20:52:32 by miflury          ###   ########.fr       */
+/*   Updated: 2026/10/04 10:03:06 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ void	death(t_rules *rules, int *i)
 	while (++*i < rules->number_of_philosophers && rules->dieded == 0)
 	{
 		pthread_mutex_lock(&rules->death_lock);
-		if (time_diff(philo[*i].last_meal, get_time_in_ms()) 
+		if (time_diff(philo[*i].last_meal, get_time_in_ms())
 			> rules->time_to_die)
 		{
 			print_action(rules, philo[*i].philo_id, "died", 1);

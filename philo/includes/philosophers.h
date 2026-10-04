@@ -6,12 +6,12 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/03 20:51:00 by miflury           #+#    #+#             */
-/*   Updated: 2026/10/03 20:51:06 by miflury          ###   ########.fr       */
+/*   Updated: 2026/10/04 10:04:32 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef PHILOSOPHER_H
-# define PHILOSOPHER_H
+#ifndef PHILOSOPHERS_H
+# define PHILOSOPHERS_H
 
 # include <sys/time.h>
 # include <unistd.h>
@@ -26,7 +26,8 @@
 # define PURPLE "\033[0;35m"
 # define RESET "\033[0m"
 
-typedef struct s_philosopher {
+typedef struct s_philosopher
+{
 	int					left_fork_id;
 	int					right_fork_id;
 	int					philo_id;
@@ -37,8 +38,9 @@ typedef struct s_philosopher {
 
 }				t_philosopher;
 
-typedef struct s_rules {
-	int					number_of_philosophers; 
+typedef struct s_rules
+{
+	int					number_of_philosophers;
 	long long			time_to_die;
 	int					time_to_eat;
 	int					time_to_sleep;

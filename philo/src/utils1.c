@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/03 20:51:44 by miflury           #+#    #+#             */
-/*   Updated: 2026/10/03 20:51:49 by miflury          ###   ########.fr       */
+/*   Updated: 2026/10/04 10:03:41 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,7 +88,7 @@ int	make_rules(t_rules *rules, char **argv, int argc)
 		rules->meal_number = ft_atoi(argv[5]);
 	else
 		rules->meal_number = -1;
-	if (rules->number_of_philosophers < 0 || rules->time_to_die < 0 
+	if (rules->number_of_philosophers < 0 || rules->time_to_die < 0
 		|| rules->time_to_eat < 0 || rules->number_of_philosophers > 250)
 		return (1);
 	if (make_mutex(rules))

@@ -6,7 +6,7 @@
 /*   By: miflury <miflury@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/03 20:51:35 by miflury           #+#    #+#             */
-/*   Updated: 2026/10/03 20:51:39 by miflury          ###   ########.fr       */
+/*   Updated: 2026/10/04 10:02:42 by miflury          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,7 +101,7 @@ void	death_checker(t_rules *r)
 		death(r, &i);
 		i = 0;
 		pthread_mutex_lock(&r->write_lock);
-		while (i < r->number_of_philosophers && r->meal_number 
+		while (i < r->number_of_philosophers && r->meal_number
 			!= -1 && philo[i].x_meal >= r->meal_number)
 			i++;
 		pthread_mutex_unlock(&r->write_lock);
@@ -123,7 +123,7 @@ int	make_philo_thread(t_rules *rules)
 	rules->prog_debut = get_time_in_ms();
 	while (i < rules->number_of_philosophers)
 	{
-		if (pthread_create(&(rules->philosopher[i].thread), 
+		if (pthread_create(&(rules->philosopher[i].thread),
 				NULL, &routine, rules->philosopher + i))
 			return (1);
 		i++;
